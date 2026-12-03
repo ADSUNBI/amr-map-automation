@@ -25,7 +25,9 @@ DEFAULT_SPEC = os.path.join(_MAP_DIR, "robots", "tr_amr", "robot.json")
 
 # 실행 스크립트(virtual_driving.py)가 정한 결과 폴더가 있으면 그곳에 저장
 _OUT_DIR = os.environ.get("AMR_MAP_OUTPUT_DIR") or os.path.join(_MAP_DIR, "output")
-DEFAULT_OUT = os.path.join(_OUT_DIR, "scanned.map2")
+# virtual_driving.py 는 생성물 폴더로 output/<현장>/route 를 넘기고, 기준맵은 그 위 폴더에 둔다
+_SITE_DIR = os.path.dirname(_OUT_DIR) if os.path.basename(os.path.normpath(_OUT_DIR)) == "route" else _OUT_DIR
+DEFAULT_OUT = os.path.join(_SITE_DIR, os.path.basename(os.path.normpath(_SITE_DIR)) + "_standard.map2")
 
 # Driving parameters, read live by robots/scripts/amr_driving_script_node.py
 # through builtins. Keep the defaults in step with DEFAULTS in that file.

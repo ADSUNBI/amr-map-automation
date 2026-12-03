@@ -2,7 +2,7 @@
 map2_converter.py - Lidar scan log + USD waypoints -> base map2 (BlueBotics ANT)
 
 Only the base map (virtual frame) is written here. To move it to a real AMR
-start pose for deployment, use map2_transform.py.
+start pose for deployment, use transform_map2.py.
 
 Standalone script. Run with Isaac Sim's python (needs pxr for USD reading):
 
@@ -615,17 +615,17 @@ def compare_with_reference(reference, generated):
 def main():
     parser = argparse.ArgumentParser(
         description="Build a map2 from a lidar scan log and USD waypoints.")
-    parser.add_argument("--run", default="output/tr",
+    parser.add_argument("--run", default="output/tr",   # site folder; inputs read from <run>/route/
                         help="run folder written by virtual_driving.py (scan_log.npz, "
                              "<site>_scene.usd); --scan/--usd/--out default to files inside it")
     parser.add_argument("--scan", default=None,
                         help="NPZ scan log written by the lidar_scanning node "
-                             "(default <run>/scan_log.npz)")
+                             "(default <run>/route/scan_log.npz)")
     parser.add_argument("--usd", default=None,
                         help="USD stage containing the waypoint graph, only read when "
                              "--nav-from is not used (default: the scene found in <run>)")
     parser.add_argument("--out", default=None,
-                        help="output map2 path (default <run>/<site>_scanned.map2)")
+                        help="output map2 path (default <run>/<site>_standard.map2)")
     parser.add_argument("--waypoints", default="/World/Environment/Waypoints",
                         help="prim path of the waypoint scope")
     parser.add_argument("--nav-from", default=NAV_FROM,
@@ -653,19 +653,20 @@ def main():
         return path if os.path.isabs(path) else os.path.join(base, path)
 
     import glob
-    run = resolve(args.run)
-    scenes = sorted(glob.glob(os.path.join(run, "*_scene.usd")))
-    prefix = os.path.basename(scenes[0])[:-len("scene.usd")] if scenes else ""
-    if not prefix and os.path.exists(os.path.join(run, os.path.basename(run) + "_scanned.map2")):
-        prefix = os.path.basename(run) + "_"      # no scene file, but <site>_scanned.map2 exists
+    run = resolve(args.run)                          # output/<site>
+    site = os.path.basename(os.path.normpath(run))
+    # virtual_driving.py writes scan log, scene and route files to <run>/route/
+    # (older runs kept them directly in <run>)
+    rdir = os.path.join(run, "route") if os.path.isdir(os.path.join(run, "route")) else run
+    scenes = sorted(glob.glob(os.path.join(rdir, "*_scene.usd")))
     if args.usd is None:
-        cands = scenes + sorted(glob.glob(os.path.join(run, "*_env.usda"))) + \
-            [os.path.join(run, n) for n in ("map_scene.usd", "map.usda")]
+        cands = scenes + sorted(glob.glob(os.path.join(rdir, "*_env.usda"))) + \
+            [os.path.join(rdir, n) for n in ("map_scene.usd", "map.usda")]
         found = [c for c in cands if os.path.exists(c)]
-        args.usd = found[0] if found else os.path.join(run, "map_scene.usd")
-    args.scan = resolve(args.scan or os.path.join(run, "scan_log.npz"))
+        args.usd = found[0] if found else os.path.join(rdir, "map_scene.usd")
+    args.scan = resolve(args.scan or os.path.join(rdir, "scan_log.npz"))
     args.usd = resolve(args.usd)
-    args.out = resolve(args.out or os.path.join(run, prefix + "scanned.map2"))
+    args.out = resolve(args.out or os.path.join(run, site + "_standard.map2"))
 
     out_parent = os.path.dirname(args.out)
     if out_parent:

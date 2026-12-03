@@ -10,14 +10,14 @@
    장애물로만 쓰고 면 관측 대상에서는 뺀다. ant:keepOut 표시된 닫힌 선(설비 자리)도
    장애물로 넣어, 설비를 아직 모델링하지 않았어도 그 자리를 피한다.
 2. 경로: 관측 대상 면을 다 보는 단순한 한 바퀴 경로 (map_builder.coverage_scan_route).
-3. 결과 (output/<현장>/)
+3. 결과 (output/<현장>/route/, 기준맵만 output/<현장>/)
    <현장>_route.usda  맵핑 경로 노드만 담은 레이어 (모델 파일은 건드리지 않음)
    <현장>_env.usda    경로 레이어 + 현장 모델
    <현장>_scene.usd   로봇 + 환경. Isaac Sim 이 이 파일로 열림
    <현장>_route.json, <현장>_route.png   확인용
    주행 중 scan_log.npz, amr_route.ply 가 같은 폴더에 저장됨
-   Isaac Sim 창을 닫으면 core/map2_converter.py 로 기준맵 <현장>_scanned.map2 를 바로 만든다
-   (--no-convert 로 끔. 배포용 맵은 map2_transform.py 로 따로 만든다)
+   Isaac Sim 창을 닫으면 core/map2_converter.py 로 기준맵 output/<현장>/<현장>_standard.map2 를 바로 만든다
+   (--no-convert 로 끔. 배포용 맵은 transform_map2.py 로 따로 만든다)
 
 사용 (Isaac Sim 폴더에서)
   python.bat virtual_driving.py                                  # sites/tr/tr.usda
@@ -355,7 +355,8 @@ def main():
     if not os.path.exists(model):
         raise SystemExit(f"현장 모델이 없습니다: {model}")
     site = os.path.splitext(os.path.basename(model))[0]
-    out_dir = mb._resolve(args.out_dir or os.path.join("output", site))
+    site_dir = mb._resolve(args.out_dir or os.path.join("output", site))   # 기준맵 <현장>_standard.map2
+    out_dir = os.path.join(site_dir, "route")                              # 그 밖의 생성물 전부
     os.makedirs(out_dir, exist_ok=True)
 
     mb._init_usd(headless=args.no_launch)
@@ -470,14 +471,14 @@ def main():
         return
     os.environ["AMR_MAP_OUTPUT_DIR"] = out_dir
     os.environ["AMR_SCAN_LOG_NAME"] = log_name
-    convert = None if args.no_convert else (lambda: convert_to_map2(out_dir, log_name))
+    convert = None if args.no_convert else (lambda: convert_to_map2(site_dir, out_dir, log_name))
     mb.open_in_isaac_sim(scene, robot_cam=mb.CONFIG["robot_cam"],
                          ext_dir=None if args.no_ext else mb._resolve(mb.CONFIG["ext_dir"]),
                           ext_name=None if args.no_ext else mb.CONFIG["ext_name"],
                           on_exit=convert)
 
 
-def convert_to_map2(out_dir, log_name):
+def convert_to_map2(site_dir, out_dir, log_name):
     """주행이 끝나면(창을 닫으면) 스캔 로그로 기준맵을 만든다. 별도 프로세스로 실행."""
     import subprocess
     log = os.path.join(out_dir, log_name)
@@ -486,7 +487,7 @@ def convert_to_map2(out_dir, log_name):
         return
     print("기준맵 변환 (map2_converter.py) ...")
     subprocess.run([sys.executable, os.path.join(HERE, "core", "map2_converter.py"),
-                    "--run", out_dir, "--scan", log], check=False)
+                    "--run", site_dir, "--scan", log], check=False)
 
 
 if __name__ == "__main__":

@@ -4,12 +4,12 @@
 
 ```
 sites/tr/tr.usda ──virtual_driving.py──▶ 단면(로봇 높이·LiDAR 높이) → 맵핑 경로
-  (현장 3D 모델)      + robots/tr_amr/tr_amr.usd ──▶ output/tr/tr_scene.usd (로봇 + 모델 + 경로)
-                                            ──Isaac Sim 주행·스캔──▶ output/tr/scan_log.npz
+  (현장 3D 모델)      + robots/tr_amr/tr_amr.usd ──▶ output/tr/route/tr_scene.usd (로봇 + 모델 + 경로)
+                                            ──Isaac Sim 주행·스캔──▶ output/tr/route/scan_log.npz
                                                                           │
-                output/tr/tr_scanned.map2 ◀──map2_converter.py──────────────┘
+                output/tr/tr_standard.map2 ◀──map2_converter.py─────────────┘
                 (기준맵)  │
-                          ├──map2_transform.py --pose x y θ──▶ output/tr/amr_map2/tr_amr.map2
+                          ├──transform_map2.py --pose x y θ──▶ output/tr/tr_amr/amr_1.map2
                           │     (sites/tr/site.json 의 실제 초기 pose 로 좌표 변환 = 배포용)
                           └──eval/map_eval.py──▶ 실제 맵과 비교 (논문 검증)
 ```
@@ -21,8 +21,8 @@ cd C:\IsaacSim
 $map = "C:\Users\namsj\Desktop\isaacsim_project\map"
 .\python.bat $map\robots\build_robot.py        # 로봇 사양(robot.json)을 바꿨을 때만
 .\python.bat $map\virtual_driving.py            # 경로 계산 + Isaac Sim 실행 (한 바퀴 주행)
-# Isaac Sim 창을 닫으면 기준맵 output\tr\tr_scanned.map2 가 자동으로 만들어짐
-.\python.bat $map\map2_transform.py output\tr\tr_scanned.map2 --pose 1.2 3.4 90   # AMR 배포용: output\tr\amr_map2\tr_amr.map2
+# Isaac Sim 창을 닫으면 기준맵 output\tr\tr_standard.map2 가 자동으로 만들어짐
+.\python.bat $map\transform_map2.py output\tr\tr_standard.map2 --pose 1.2 3.4 90   # AMR 배포용: output\tr\tr_amr\amr_1.map2
 ```
 
 다른 로봇·현장: `virtual_driving.py --robot robots/special_amr/special_amr.usd --model sites/xx/xx.usda`.
@@ -33,7 +33,7 @@ $map = "C:\Users\namsj\Desktop\isaacsim_project\map"
 ```
 map/
 ├─ virtual_driving.py     현장 모델 → 맵핑 경로 → 로봇 합치기 → Isaac Sim 주행 (메인)
-├─ map2_transform.py      기준맵 + 실제 AMR 초기 pose → AMR 배포용 map2
+├─ transform_map2.py      기준맵 + 실제 AMR 초기 pose → AMR 배포용 map2
 ├─ core/                  공용 코드 (직접 실행하지 않음)
 │  ├─ map_builder.py      경로 계산, 로봇 장면 합치기, Isaac Sim 실행
 │  └─ map2_converter.py   스캔 로그 → 기준맵(map2). virtual_driving.py 가 주행 후 자동 실행 (다시 만들 때만 직접 실행)
@@ -48,8 +48,10 @@ map/
 │     ├─ tr.usda          TR 현장 3D 모델 = 입력 (기준 파일). 경계 패널 40, 반사띠 고깔 32, 설비 E1~E6 자리
 │     └─ site.json        AMR별 실제 초기 pose (AMR 배포용 map2 좌표 변환에 사용)
 ├─ exts/amr.tools/        Isaac Sim 확장 (AMR Tools 창: map2 내보내기, 주행 파라미터, 로봇 치수)
-├─ output/tr/             virtual_driving.py·map2_converter.py 결과 (아래 표)
-│  └─ amr_map2/           AMR별 배포용 map2 (<AMR 이름>.map2)
+├─ output/tr/
+│  ├─ tr_standard.map2    기준맵 (map2_converter.py)
+│  ├─ route/              그 밖의 virtual_driving.py 생성물 (장면, 경로, 스캔 로그, 아래 표)
+│  └─ <AMR 모델>/         배포용 map2: amr_1.map2, amr_2.map2 … (transform_map2.py)
 ├─ eval/                  논문 검증 (map 폴더에서 실행: python.bat eval/evaluate_maps.py)
 │  ├─ map_eval.py         AMR 맵 두 개 비교 (map2_converter.py --reference 도 이것을 씀)
 │  ├─ evaluate_maps.py    가상 맵 평가 (트윈 대비 정확도, 높이별 맵, 측위)
@@ -104,8 +106,8 @@ LiDAR 스캔 스크립트는 로봇 prim의 `amr:lidarPaths`에 적힌 LiDAR(앞
 | `tr_scene.usd` | 로봇 + 환경. Isaac Sim에서 주행할 때 여는 파일 |
 | `tr_route.json`, `tr_route.png` | 경로 확인용 (노드 좌표, 단면과 경로 그림) |
 | `scan_log.npz`, `amr_route.ply` | 주행 중 저장되는 스캔 로그, 주행 궤적 |
-| `tr_scanned.map2` | `map2_converter.py`가 만든 기준맵 (가상 좌표계) |
-| `amr_map2/<AMR>.map2` | 기준맵을 그 AMR의 실제 초기 pose에 맞춰 옮긴 배포용 맵 (`map2_transform.py`) |
+| `../tr_standard.map2` | `map2_converter.py`가 만든 기준맵 (가상 좌표계, `output/tr/` 바로 아래) |
+| `../<AMR 모델>/amr_<n>.map2` | 기준맵을 n호기의 실제 초기 pose에 맞춰 옮긴 배포용 맵 (`transform_map2.py`) |
 
 ### virtual_driving.py가 경로를 정하는 방법
 
@@ -222,7 +224,7 @@ cd {ISAAC-SIM Dir}
 .\python.bat {PROJECT Dir}\amr-map-automation\core\map2_converter.py --report
 ```
 
-출력 map2는 실행 폴더(`--run`, 기본 `output/tr`)의 가상 스캔(`scan_log.npz`)과 USD 주행 경로(그 폴더의 `*_scene.usd`)만으로 만들어 같은 폴더의 `<현장>_scanned.map2`에 저장합니다. 예전 결과는 `--run legacy/tr_dxf`처럼 폴더를 주세요. 다른 map2는 필요 없습니다. 헤더는 `--map-id`, `--map-version`으로 바꿀 수 있습니다.
+출력 map2는 실행 폴더(`--run`, 기본 `output/tr`)의 가상 스캔(`scan_log.npz`)과 USD 주행 경로(그 폴더의 `*_scene.usd`)만으로 만들어 `output/<현장>/<현장>_standard.map2`에 저장합니다. 스캔 로그와 장면은 `output/<현장>/route/`에서 읽습니다. 예전 결과는 `--run legacy/tr_dxf`처럼 폴더를 주세요. 다른 map2는 필요 없습니다. 헤더는 `--map-id`, `--map-version`으로 바꿀 수 있습니다.
 
 #### 선택: 기존 map2와 비교 / 경로 가져오기
 
@@ -231,16 +233,17 @@ cd {ISAAC-SIM Dir}
 - `--reference <map2>`: 생성 map2를 수동 맵핑 지도 등과 `map_eval.py`로 비교합니다. 결과는 `output\compare_scanned\`의 `metrics.json`(거리 평균·RMS·95%, τ=5/10/20 cm 재현율·정밀도, 방향 오차), `reference_segments.csv`(기준 지도 선분별 오차), 그림(matplotlib이 있을 때)입니다. 이미 만든 map2끼리는 `python experiments/map_eval.py compare <기준.map2> <생성.map2>`로 따로 비교해도 됩니다.
 - `--nav-from <map2>`: 생성 map2의 `Navigation.Nodes`(경로, radius, Home)와 헤더 Id·Level을 기존 map2에서 가져오고 Version만 1 올립니다. 이미 운영 경로가 있는 AMR에 넣을 때 씁니다. `Localization.Segments`는 항상 가상 스캔에서 만듭니다.
 
-#### AMR별 배포용 map2: `map2_transform.py`
+#### AMR별 배포용 map2: `transform_map2.py`
 
-기준맵을 실제 AMR 좌표계로 옮겨 `output/<현장>/amr_map2/<AMR>.map2`에 저장합니다. 기준맵의 가상 초기 pose(Home 노드)가 실제 AMR 초기 pose에 오도록 회전한 뒤 이동합니다(Points, Segments, Circles, Nodes 모두). 기준맵은 바뀌지 않습니다.
+기준맵을 실제 AMR 좌표계로 옮겨 `output/<현장>/<AMR 모델>/amr_<n>.map2`에 저장합니다(n: 호기 번호). 기준맵의 가상 초기 pose(Home 노드)가 실제 AMR 초기 pose에 오도록 회전한 뒤 이동합니다(Points, Segments, Circles, Nodes 모두). 기준맵은 바뀌지 않습니다.
 
 ```powershell
-.\python.bat $map\map2_transform.py output\tr\tr_scanned.map2 --pose 1.2 3.4 90   # x y [m], θ [도]
-.\python.bat $map\map2_transform.py output\tr\tr_scanned.map2                     # pose 를 site.json 에서 읽거나 터미널에서 입력
+.\python.bat $map\transform_map2.py output\tr\tr_standard.map2 --pose 1.2 3.4 90           # x y [m], θ [도] -> 다음 빈 번호 amr_<n>
+.\python.bat $map\transform_map2.py output\tr\tr_standard.map2 --pose 1.2 3.4 90 --num 2   # amr_2.map2 로 저장
+.\python.bat $map\transform_map2.py output\tr\tr_standard.map2 --num 1                     # pose 를 site.json 에서 읽거나 터미널에서 입력
 ```
 
-`--pose`가 없으면 `sites/<현장>/site.json`의 `amrs.<AMR>.start_pose`를 쓰고, 그것도 없으면 터미널에서 묻고 `site.json`에 저장합니다. `<현장>`은 기준맵이 있는 폴더 이름입니다(`output/tr` → `tr`). AMR 이름은 `--amr`(기본: `site.json`의 첫 AMR), 가상 초기 pose는 `--sim`(기본: `site.json`의 `sim_pose`, 없으면 Home 노드), 출력 경로는 `-o`로 바꿀 수 있습니다. 실행이 끝나면 변환된 Home 노드가 실제 pose와 맞는지 출력합니다.
+`--pose`가 없으면 `sites/<현장>/site.json`의 `amrs.<AMR 모델>.start_poses.<n>`을 쓰고, 그것도 없으면 터미널에서 묻고 `site.json`에 저장합니다. `<현장>`은 기준맵이 있는 폴더 이름입니다(`output/tr` → `tr`). AMR 모델은 `--amr`(기본: `site.json`의 첫 AMR), 호기 번호는 `--num`(기본: 그 폴더에서 안 쓴 가장 작은 번호), 가상 초기 pose는 `--sim`(기본: `site.json`의 `sim_pose`, 없으면 Home 노드), 출력 경로는 `-o`로 바꿀 수 있습니다. 실행이 끝나면 변환된 Home 노드가 실제 pose와 맞는지 출력합니다.
 
 `--report`는 선분별 길이·공분산·관측 시점 수·입사각을 출력하고, 관측이 부족한 선분(`<- weak`)을 표시합니다. 이 구간은 AMR 위치 추정이 불안정할 수 있으니 재주행하거나 리플렉터 등 물리적 참조물 보강을 검토하세요.
 

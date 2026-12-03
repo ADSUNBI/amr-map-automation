@@ -325,7 +325,8 @@ def main():
     Mslice, items = slice_map(stage, lidar_h, robot_h)
     print(f"Mslice: 모델 {lidar_h:g} m 단면, 선분 {len(Mslice)}")
 
-    route = os.path.join(run, os.path.basename(run) + "_route.json")
+    rdir = os.path.join(run, "route") if os.path.isdir(os.path.join(run, "route")) else run
+    route = os.path.join(rdir, os.path.basename(run) + "_route.json")
     nodes, loop_len = [], None
     if os.path.exists(route):
         R = json.load(open(route))
@@ -339,7 +340,7 @@ def main():
             k, v = item.split("=", 1)
             logs[k] = mb._resolve(v)
     else:
-        for f in sorted(glob.glob(os.path.join(run, "scan_log*.npz"))):
+        for f in sorted(glob.glob(os.path.join(rdir, "scan_log*.npz"))):
             logs[os.path.splitext(os.path.basename(f))[0].replace("scan_log_", "").replace("scan_log", "latest")] = f
 
     maps, raw = {"Mslice": Mslice}, {}

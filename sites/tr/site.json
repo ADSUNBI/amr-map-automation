@@ -1,10 +1,10 @@
 {
   "name": "tr",
   "model": "tr.usda",
-  "_doc": "TR 현장 설정. amrs.<AMR 이름>.start_pose 는 실제 AMR 초기 pose [x(m), y(m), theta(deg)] (실제 좌표계 기준). map2_transform.py <기준맵> 이 이 값으로 기준맵을 옮겨 output/tr/amr_map2/<이름>.map2 를 만든다. null 이면 실행할 때 터미널에서 묻고 여기에 저장한다. sim_pose 를 비워 두면 기준맵의 Home 노드를 가상 초기 pose 로 쓴다.",
+  "_doc": "TR 현장 설정. amrs.<AMR 모델>.start_poses.<호기 번호 n> 은 실제 AMR 초기 pose [x(m), y(m), theta(deg)] (실제 좌표계 기준). transform_map2.py 가 기준맵 output/tr/tr_standard.map2 를 이 pose 로 옮겨 output/tr/<AMR 모델>/amr_<n>.map2 를 만든다. 값이 없으면 실행할 때 터미널에서 묻고 여기에 저장한다. sim_pose 를 비워 두면 기준맵의 Home 노드를 가상 초기 pose 로 쓴다.",
   "amrs": {
     "tr_amr": {
-      "start_pose": null,
+      "start_poses": {},
       "sim_pose": null,
       "_source": "실측 필요"
     }
