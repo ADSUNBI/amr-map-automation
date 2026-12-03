@@ -15,7 +15,7 @@ PLY_NAME = "amr_route.ply"
 def _output_dir():
     """Where scan/route files go.
 
-    AMR_MAP_OUTPUT_DIR is set by virtual_mapping.py; when the scene is opened by
+    AMR_MAP_OUTPUT_DIR is set by virtual_driving.py; when the scene is opened by
     hand instead, fall back to the folder of the open USD file.
     """
     out = os.environ.get("AMR_MAP_OUTPUT_DIR")

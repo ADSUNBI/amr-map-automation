@@ -12,7 +12,7 @@ try:
 except ImportError:
     from isaacsim.core.dynamics import _dynamic_control
 
-NPZ_NAME = os.environ.get("AMR_SCAN_LOG_NAME") or "scan_log.npz"   # virtual_mapping.py --scan-height 가 정함
+NPZ_NAME = os.environ.get("AMR_SCAN_LOG_NAME") or "scan_log.npz"   # virtual_driving.py --scan-height 가 정함
 ROBOT = "/World/simplerobot"
 FRONT_LIDAR = ROBOT + "/front_sensor/Lidar"
 
@@ -20,7 +20,7 @@ FRONT_LIDAR = ROBOT + "/front_sensor/Lidar"
 def _output_dir():
     """Where scan/route files go.
 
-    AMR_MAP_OUTPUT_DIR is set by virtual_mapping.py; when the scene is opened by
+    AMR_MAP_OUTPUT_DIR is set by virtual_driving.py; when the scene is opened by
     hand instead, fall back to the folder of the open USD file.
     """
     out = os.environ.get("AMR_MAP_OUTPUT_DIR")

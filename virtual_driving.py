@@ -15,13 +15,15 @@
    <현장>_env.usda    경로 레이어 + 현장 모델
    <현장>_scene.usd   로봇 + 환경. Isaac Sim 이 이 파일로 열림
    <현장>_route.json, <현장>_route.png   확인용
-   주행 중 scan_log.npz, amr_route.ply 가 같은 폴더에 저장됨 -> scan_to_map2.py
+   주행 중 scan_log.npz, amr_route.ply 가 같은 폴더에 저장됨
+   Isaac Sim 창을 닫으면 core/map2_converter.py 로 기준맵 <현장>_scanned.map2 를 바로 만든다
+   (--no-convert 로 끔. 배포용 맵은 map2_transform.py 로 따로 만든다)
 
 사용 (Isaac Sim 폴더에서)
-  python.bat virtual_mapping.py                                  # sites/tr/tr.usda
-  python.bat virtual_mapping.py --model sites/xx/xx.usda       # 다른 현장
-  python.bat virtual_mapping.py --no-launch                      # 파일만 만들기
-  python.bat virtual_mapping.py --scan-height 0.75               # LiDAR 만 0.75 m 로 올려 주행
+  python.bat virtual_driving.py                                  # sites/tr/tr.usda
+  python.bat virtual_driving.py --model sites/xx/xx.usda       # 다른 현장
+  python.bat virtual_driving.py --no-launch                      # 파일만 만들기
+  python.bat virtual_driving.py --scan-height 0.75               # LiDAR 만 0.75 m 로 올려 주행
                                    (경로는 그대로, 로그는 scan_log_h075.npz)
 """
 import argparse
@@ -344,6 +346,8 @@ def main():
                     help="주행 때 LiDAR 를 이 높이(m)로 옮김. 로봇 파일은 그대로, 경로도 로봇 파일 높이로 계산해 "
                          "높이끼리 같은 경로. 로그는 scan_log_h<cm>.npz")
     ap.add_argument("--no-launch", action="store_true")
+    ap.add_argument("--no-convert", action="store_true",
+                    help="Isaac Sim 을 닫은 뒤 기준맵(map2) 자동 변환을 하지 않음")
     ap.add_argument("--no-ext", action="store_true")
     args = ap.parse_args()
 
@@ -466,9 +470,23 @@ def main():
         return
     os.environ["AMR_MAP_OUTPUT_DIR"] = out_dir
     os.environ["AMR_SCAN_LOG_NAME"] = log_name
+    convert = None if args.no_convert else (lambda: convert_to_map2(out_dir, log_name))
     mb.open_in_isaac_sim(scene, robot_cam=mb.CONFIG["robot_cam"],
                          ext_dir=None if args.no_ext else mb._resolve(mb.CONFIG["ext_dir"]),
-                          ext_name=None if args.no_ext else mb.CONFIG["ext_name"])
+                          ext_name=None if args.no_ext else mb.CONFIG["ext_name"],
+                          on_exit=convert)
+
+
+def convert_to_map2(out_dir, log_name):
+    """주행이 끝나면(창을 닫으면) 스캔 로그로 기준맵을 만든다. 별도 프로세스로 실행."""
+    import subprocess
+    log = os.path.join(out_dir, log_name)
+    if not os.path.exists(log):
+        print(f"  ! 스캔 로그가 없어 map2 변환을 건너뜀: {log}")
+        return
+    print("기준맵 변환 (map2_converter.py) ...")
+    subprocess.run([sys.executable, os.path.join(HERE, "core", "map2_converter.py"),
+                    "--run", out_dir, "--scan", log], check=False)
 
 
 if __name__ == "__main__":

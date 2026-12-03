@@ -12,18 +12,22 @@
     Navigation.Nodes      pose=x y θ     (θ 에 dθ 를 더함, rad. 원래 값이 음수면 -π~π, 아니면 0~2π)
 공분산(cov) 값은 그대로 둔다. x, y 분산이 서로 다르면 경고만 출력한다.
 
-사용법
-    # 대화형: 실제 pose 를 터미널에서 입력, 가상 pose 는 Home 노드에서 자동으로 읽음
-    python core/map2_transform.py input.map2
+사용법 (상대 경로는 이 파일이 있는 map/ 폴더 기준)
+    # 기준맵 + 실제 AMR 초기 pose -> output/tr/amr_map2/<AMR>.map2
+    python map2_transform.py output/tr/tr_scanned.map2 --pose 1.2 3.4 90
 
-    # 인자로 지정 (각도: 도)
-    python core/map2_transform.py input.map2 --real 1.20 3.40 90 [--sim -7.5854 2.0456 346.1] [-o out.map2]
+    --pose 를 빼면 sites/<현장>/site.json 의 amrs.<AMR>.start_pose 를 쓰고, 그것도 없으면
+    터미널에서 묻고 site.json 에 저장한다. <현장> 은 기준맵이 있는 폴더 이름(output/tr -> tr).
+    --amr      AMR 이름 (기본: site.json 의 첫 AMR, 출력 파일 이름이 됨)
+    --sim      가상 초기 pose x y θ(도) (기본: site.json sim_pose, 없으면 기준맵 Home 노드)
+    -o         출력 경로 직접 지정
 
     # 다른 코드에서
     from map2_transform import transform_map2
-    transform_map2("scanned.map2", real_pose=(1.2, 3.4, math.radians(90)))
+    transform_map2("tr_scanned.map2", real_pose=(1.2, 3.4, math.radians(90)), out_path="tr_amr.map2")
 """
 import argparse
+import json
 import math
 import os
 import re
@@ -67,7 +71,7 @@ def read_home_pose(text):
 
 
 def _fmt(v, ref=None):
-    """scan_to_map2.num() 과 같은 형식: 유효숫자 6자리, 뒤의 0 제거."""
+    """map2_converter.num() 과 같은 형식: 유효숫자 6자리, 뒤의 0 제거."""
     return '{0:g}'.format(round(float(v), 6))
 
 
@@ -158,30 +162,74 @@ def _ask_pose(prompt, default=None):
             print('  숫자 3개를 입력하세요. 예: 1.2 3.4 90')
 
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _resolve(path):
+    """절대 경로나 현재 폴더에 있는 경로는 그대로, 아니면 map/ 폴더 기준."""
+    if os.path.isabs(path) or os.path.exists(path):
+        return os.path.abspath(path)
+    return os.path.join(HERE, path)
+
+
+def _load_site(map_path):
+    """기준맵 폴더 이름으로 sites/<현장>/site.json 을 찾는다. (경로, 내용) - 없으면 (경로, {})."""
+    site = os.path.basename(os.path.dirname(os.path.abspath(map_path)))
+    path = os.path.join(HERE, 'sites', site, 'site.json')
+    if os.path.exists(path):
+        with open(path, encoding='utf8') as f:
+            return path, json.load(f)
+    return path, {}
+
+
 def main():
-    ap = argparse.ArgumentParser(description='AMR 초기 pose 기준 map2 좌표 변환')
-    ap.add_argument('map2', help='입력 map2 (가상맵1)')
-    ap.add_argument('-o', '--out', help='출력 map2 (기본: <입력>_aligned.map2)')
-    ap.add_argument('--real', type=float, nargs=3, metavar=('X', 'Y', 'TH'), help='실제 AMR 초기 pose (θ: 도)')
-    ap.add_argument('--sim', type=float, nargs=3, metavar=('X', 'Y', 'TH'), help='가상 AMR 초기 pose (θ: 도, 기본: Home 노드)')
+    ap = argparse.ArgumentParser(description='기준맵 + 실제 AMR 초기 pose -> AMR 배포용 map2')
+    ap.add_argument('map2', help='기준맵 (예: output/tr/tr_scanned.map2)')
+    ap.add_argument('--pose', '--real', dest='pose', type=float, nargs=3, metavar=('X', 'Y', 'TH'),
+                    help='실제 AMR 초기 pose (θ: 도)')
+    ap.add_argument('--amr', help='AMR 이름 (기본: site.json 의 첫 AMR)')
+    ap.add_argument('--sim', type=float, nargs=3, metavar=('X', 'Y', 'TH'),
+                    help='가상 AMR 초기 pose (θ: 도, 기본: site.json sim_pose, 없으면 Home 노드)')
+    ap.add_argument('-o', '--out', help='출력 map2 (기본: <기준맵 폴더>/amr_map2/<AMR>.map2)')
     ap.add_argument('--rad', action='store_true', help='θ 를 라디안으로 입력')
     a = ap.parse_args()
 
     conv = (lambda v: v) if a.rad else math.radians
-    text = open(a.map2, encoding='utf8').read()
-    home = read_home_pose(text)
+    src = _resolve(a.map2)
+    if not os.path.exists(src):
+        sys.exit('기준맵이 없습니다: ' + src)
+    site_json, site = _load_site(src)
+    amr = a.amr or next(iter(site.get('amrs', {})), 'amr')
+    entry = site.setdefault('amrs', {}).setdefault(amr, {})
+    text = open(src, encoding='utf8').read()
 
     if a.sim:
         sim = (a.sim[0], a.sim[1], conv(a.sim[2]))
-    elif a.real:                     # 비대화형 실행: Home 노드 사용
-        sim = home
+    elif entry.get('sim_pose'):
+        sp = entry['sim_pose']; sim = (sp[0], sp[1], math.radians(sp[2]))
     else:
-        sim = _ask_pose('가상 AMR 초기 pose', home)
+        sim = read_home_pose(text)
     if sim is None:
-        sys.exit('Home 노드가 없습니다. --sim 으로 가상 pose 를 지정하세요.')
-    real = (a.real[0], a.real[1], conv(a.real[2])) if a.real else _ask_pose('실제 AMR 초기 pose')
+        sys.exit('기준맵에 Home 노드가 없습니다. --sim 으로 가상 pose 를 지정하세요.')
 
-    transform_map2(a.map2, real, sim, a.out)
+    if a.pose:
+        real = (a.pose[0], a.pose[1], conv(a.pose[2]))
+    elif entry.get('start_pose'):
+        rp = entry['start_pose']; real = (rp[0], rp[1], math.radians(rp[2]))
+        print(f'[{amr}] site.json 의 실제 초기 pose 사용: {rp}')
+    else:
+        print(f'[{amr}] 가상 초기 pose: x {sim[0]:.4f}  y {sim[1]:.4f}  θ {math.degrees(sim[2]):.2f}°')
+        real = _ask_pose(f'[{amr}] 실제 AMR 초기 pose')
+        if os.path.exists(site_json):
+            entry['start_pose'] = [round(real[0], 4), round(real[1], 4), round(math.degrees(real[2]), 3)]
+            with open(site_json, 'w', encoding='utf8') as f:
+                json.dump(site, f, indent=2, ensure_ascii=False); f.write('\n')
+            print('site.json 에 저장: ' + os.path.relpath(site_json, HERE))
+
+    out = _resolve(a.out) if a.out else os.path.join(os.path.dirname(src), 'amr_map2', amr + '.map2')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    print('입력: ' + src)
+    transform_map2(src, real, sim, out)
 
 
 if __name__ == '__main__':

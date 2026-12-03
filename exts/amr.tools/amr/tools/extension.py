@@ -1,7 +1,7 @@
 """AMR Tools - map2 export, live driving parameter tuning, AMR geometry and sensor.
 
 Exports map2 straight from the scan log held in memory (builtins._scan_log).
-Segment fitting and covariance come from scan_to_map2.py, imported at runtime
+Segment fitting and covariance come from map2_converter.py, imported at runtime
 so both paths stay in sync.
 """
 
@@ -16,14 +16,14 @@ import omni.usd
 
 WINDOW_TITLE = "AMR Tools"
 
-# scan_to_map2.py lives four levels up: exts/amr.tools/amr/tools -> map/
+# map/ is four levels up: exts/amr.tools/amr/tools -> map/ (converter in map/core/)
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _MAP_DIR = os.path.abspath(os.path.join(_HERE, "..", "..", "..", ".."))
-_CONVERTER = os.path.join(_MAP_DIR, "scan_to_map2.py")
+_CONVERTER = os.path.join(_MAP_DIR, "core", "map2_converter.py")
 _ROBOT_BUILDER = os.path.join(_MAP_DIR, "robots", "build_robot.py")
 DEFAULT_SPEC = os.path.join(_MAP_DIR, "robots", "tr_amr", "robot.json")
 
-# 실행 스크립트(virtual_mapping.py)가 정한 결과 폴더가 있으면 그곳에 저장
+# 실행 스크립트(virtual_driving.py)가 정한 결과 폴더가 있으면 그곳에 저장
 _OUT_DIR = os.environ.get("AMR_MAP_OUTPUT_DIR") or os.path.join(_MAP_DIR, "output")
 DEFAULT_OUT = os.path.join(_OUT_DIR, "scanned.map2")
 
@@ -100,10 +100,10 @@ def _load_module(path, name):
 
 
 def _load_converter():
-    """Load scan_to_map2.py as a module."""
+    """Load map2_converter.py as a module."""
     if not os.path.exists(_CONVERTER):
         raise FileNotFoundError(_CONVERTER)
-    spec = importlib.util.spec_from_file_location("_scan_to_map2", _CONVERTER)
+    spec = importlib.util.spec_from_file_location("_map2_converter", _CONVERTER)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -246,7 +246,7 @@ class AmrToolsExtension(omni.ext.IExt):
                 ui.Button("Rebuild robot USD", clicked_fn=self._on_geom_rebuild)
             self._geom_status = ui.Label(
                 "Apply changes the robot in the open scene (stop the simulation first). "
-                "Save + Rebuild writes robot.json and the robot USD used by virtual_mapping.py.",
+                "Save + Rebuild writes robot.json and the robot USD used by virtual_driving.py.",
                 word_wrap=True)
             ui.Spacer(height=2)
         self._on_geom_load()
@@ -275,7 +275,7 @@ class AmrToolsExtension(omni.ext.IExt):
             b = _load_module(_ROBOT_BUILDER, "_build_robot")
             d = b.derived(self._spec_from_fields())
             self._geom_info.text = ("wheel track {:.2f} m, route clearance radius {:.2f} m. "
-                                    "After changing size or LiDAR height, re-run virtual_mapping.py "
+                                    "After changing size or LiDAR height, re-run virtual_driving.py "
                                     "(route and slice height use these).").format(
                                         d["wheel_track"], d["robot_radius"])
         except Exception:
@@ -329,7 +329,7 @@ class AmrToolsExtension(omni.ext.IExt):
             b = _load_module(_ROBOT_BUILDER, "_build_robot")
             out = b.build(self._spec_path())
             self._geom_set_status("Rebuilt " + os.path.relpath(out, _MAP_DIR)
-                                  + ". Re-run virtual_mapping.py to drive with it.")
+                                  + ". Re-run virtual_driving.py to drive with it.")
         except Exception as exc:
             self._geom_set_status("Rebuild failed: " + str(exc))
 
@@ -361,7 +361,7 @@ class AmrToolsExtension(omni.ext.IExt):
             self._set_status(self._export(conv, scans, path))
 
         except FileNotFoundError as exc:
-            self._set_status("scan_to_map2.py not found: " + str(exc))
+            self._set_status("map2_converter.py not found: " + str(exc))
         except Exception as exc:      # keep the UI alive on any failure
             self._set_status("Failed: " + str(exc))
 
@@ -370,7 +370,7 @@ class AmrToolsExtension(omni.ext.IExt):
 
         offset = getattr(builtins, "_lidar_off", (0.0, 0.0))
 
-        # Same transform scan_to_map2.load_scans does for the NPZ, applied to
+        # Same transform map2_converter.load_scans does for the NPZ, applied to
         # the in-memory log. Entries are (x, y, yaw, robot-frame points,
         # sensor x, sensor y); older 4-tuples are single-LiDAR, sensor-frame.
         world_scans = []

@@ -13,7 +13,7 @@
             LiDAR 목록을 로봇 prim 의 amr:lidarPaths 에 적는다
   주행 값   최고 속도·가속·회전 속도, 바퀴 반지름·좌우 간격 -> 로봇 prim 의 amr:param:*
             (robots/scripts 주행 스크립트가 시작할 때 읽음)
-  치수 기록 amr:length/width/height/lidarHeight/robotRadius -> virtual_mapping.py 가
+  치수 기록 amr:length/width/height/lidarHeight/robotRadius -> virtual_driving.py 가
             맵핑 경로 계산(로봇 반경, 몸체 높이, LiDAR 높이)에 그대로 씀
   겉모양    (선택, robot.json 의 visual.urdf) URDF 의 visual 메시(STL)를 한 USD
             (<name>_visual.usdc)로 묶어 /World/simplerobot/visual_model 에 붙이고, 상자 차체·바퀴는
@@ -273,7 +273,7 @@ def _apply_visual(st, spec, spec_dir, r, force=False):
     ox, oy, oz = v.get("offset", [0.0, 0.0, 0.0])
     h = UsdGeom.Xform.Define(st, holder)
     h.GetPrim().GetReferences().ClearReferences()
-    # 절대 경로: virtual_mapping 이 로봇 USD 를 output/ 으로 복사해 쓰므로 상대 경로는 깨진다
+    # 절대 경로: virtual_driving 이 로봇 USD 를 output/ 으로 복사해 쓰므로 상대 경로는 깨진다
     h.GetPrim().GetReferences().AddReference(out.replace(os.sep, "/"))
     h.ClearXformOpOrder()
     h.AddTranslateOp().Set(Gf.Vec3d(-rx + ox, -ry + oy, -r - lo[2] + oz))

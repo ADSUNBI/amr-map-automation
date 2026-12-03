@@ -1,18 +1,16 @@
 """
-scan_to_map2.py - Lidar scan log + USD waypoints -> map2 (BlueBotics ANT)
+map2_converter.py - Lidar scan log + USD waypoints -> base map2 (BlueBotics ANT)
+
+Only the base map (virtual frame) is written here. To move it to a real AMR
+start pose for deployment, use map2_transform.py.
 
 Standalone script. Run with Isaac Sim's python (needs pxr for USD reading):
 
-    ./python.bat scan_to_map2.py                       # output/tr (virtual_mapping.py run)
-    ./python.bat scan_to_map2.py --run output/other  # another run folder
-    ./python.bat scan_to_map2.py --amr tr_amr        # + output/tr/amr_map2/tr_amr.map2
-    ./python.bat scan_to_map2.py --amr tr_amr --align-only   # AMR map only, from the
-                                                     # existing base map (no refit)
+  Normally run automatically by virtual_driving.py when the Isaac Sim window
+  closes. Run it by hand only to rebuild the base map from an existing log:
 
-  AMR maps: the base map is rotated/shifted so its start pose (Home node, or
-  sites/<site>/site.json sim_pose) lands on the real AMR start pose. The real
-  pose comes from --real-pose, else site.json amrs.<name>.start_pose, else it
-  is asked in the terminal and saved to site.json.
+    ./python.bat core/map2_converter.py                  # output/tr (virtual_driving.py run)
+    ./python.bat core/map2_converter.py --run output/other  # another run folder
 
   With NAV_FROM (or --nav-from) pointing at the original map2, the route and
   Home are copied from it and the USD is not needed; otherwise the waypoints
@@ -597,7 +595,7 @@ def compare_with_reference(reference, generated):
     no alignment is applied; the residual ICP offset is still reported as a
     check. Results go to compare_<generated name>/ next to the generated map2.
     """
-    here = os.path.dirname(os.path.abspath(__file__))
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # map/ (이 파일은 map/core/ 에 있음)
     sys.path.insert(0, os.path.join(here, "eval"))   # map_eval.py 는 eval/ 에 있음
     try:
         import map_eval
@@ -614,63 +612,11 @@ def compare_with_reference(reference, generated):
     map_eval.cmd_compare(opts)
 
 
-def make_amr_map2(base_map, run_dir, amr, real_pose=None, sim_pose=None):
-    """Write <run>/amr_map2/<amr>.map2: base_map rotated and shifted so the
-    virtual start pose sits on the real AMR start pose.
-
-    Poses are (x, y, theta_deg). Missing values come from
-    sites/<site>/site.json (amrs.<amr>.start_pose / sim_pose); a still
-    missing real pose is asked in the terminal and saved there. A missing
-    virtual pose falls back to the base map's Home node."""
-    import json
-    here = os.path.dirname(os.path.abspath(__file__))
-    sys.path.insert(0, os.path.join(here, "core"))
-    import map2_transform as m2t
-
-    site = os.path.basename(os.path.normpath(run_dir))
-    site_json = os.path.join(here, "sites", site, "site.json")
-    cfg = {}
-    if os.path.exists(site_json):
-        with open(site_json, encoding="utf-8") as f:
-            cfg = json.load(f)
-    entry = cfg.setdefault("amrs", {}).setdefault(amr, {})
-
-    text = open(base_map, encoding="utf-8").read()
-    sim_pose = sim_pose or entry.get("sim_pose")
-    if sim_pose:
-        sim = (sim_pose[0], sim_pose[1], math.radians(sim_pose[2]))
-    else:
-        sim = m2t.read_home_pose(text)
-        if sim is None:
-            print("No Home node in the base map - give --sim-pose. AMR map skipped.")
-            return None
-
-    real_pose = real_pose or entry.get("start_pose")
-    if real_pose:
-        real = (real_pose[0], real_pose[1], math.radians(real_pose[2]))
-    else:
-        print("")
-        print("[{0}] virtual start pose: x {1:.4f}  y {2:.4f}  theta {3:.2f} deg".format(
-            amr, sim[0], sim[1], math.degrees(sim[2])))
-        real = m2t._ask_pose("[{0}] real AMR start pose".format(amr))
-        entry["start_pose"] = [round(real[0], 4), round(real[1], 4),
-                               round(math.degrees(real[2]), 3)]
-        if os.path.exists(site_json):
-            with open(site_json, "w", encoding="utf-8") as f:
-                json.dump(cfg, f, indent=2, ensure_ascii=False)
-                f.write("\n")
-            print("Saved start pose to " + os.path.relpath(site_json, here))
-
-    out = os.path.join(run_dir, "amr_map2", amr + ".map2")
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    return m2t.transform_map2(base_map, real, sim, out)
-
-
 def main():
     parser = argparse.ArgumentParser(
         description="Build a map2 from a lidar scan log and USD waypoints.")
     parser.add_argument("--run", default="output/tr",
-                        help="run folder written by virtual_mapping.py (scan_log.npz, "
+                        help="run folder written by virtual_driving.py (scan_log.npz, "
                              "<site>_scene.usd); --scan/--usd/--out default to files inside it")
     parser.add_argument("--scan", default=None,
                         help="NPZ scan log written by the lidar_scanning node "
@@ -698,24 +644,10 @@ def main():
                              "Version + 1, else 1)")
     parser.add_argument("--report", action="store_true",
                         help="print per-segment observation quality")
-    parser.add_argument("--amr", default=None,
-                        help="also write <run>/amr_map2/<AMR>.map2, aligned to that "
-                             "AMR's real start pose (see sites/<site>/site.json)")
-    parser.add_argument("--align-only", action="store_true",
-                        help="skip scan fitting; make the --amr map from the existing "
-                             "base map (--out)")
-    parser.add_argument("--real-pose", type=float, nargs=3, default=None,
-                        metavar=("X", "Y", "TH"),
-                        help="real AMR start pose, x y [m] theta [deg] "
-                             "(default: site.json, else asked)")
-    parser.add_argument("--sim-pose", type=float, nargs=3, default=None,
-                        metavar=("X", "Y", "TH"),
-                        help="virtual AMR start pose, x y [m] theta [deg] "
-                             "(default: site.json sim_pose, else the map's Home node)")
     args = parser.parse_args()
 
     # relative paths follow this script, not whatever folder you ran it from
-    base = os.path.dirname(os.path.abspath(__file__))
+    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # map/ (이 파일은 map/core/ 에 있음)
 
     def resolve(path):
         return path if os.path.isabs(path) else os.path.join(base, path)
@@ -738,16 +670,6 @@ def main():
     out_parent = os.path.dirname(args.out)
     if out_parent:
         os.makedirs(out_parent, exist_ok=True)
-
-    if args.align_only:
-        if not args.amr:
-            print("--align-only needs --amr <AMR name>")
-            return 1
-        if not os.path.exists(args.out):
-            print("Base map not found: " + args.out)
-            return 1
-        done = make_amr_map2(args.out, run, args.amr, args.real_pose, args.sim_pose)
-        return 0 if done else 1
 
     if not os.path.exists(args.scan):
         print("Scan log not found: " + args.scan)
@@ -826,12 +748,10 @@ def main():
         version = args.map_version
     write_map2(args.out, segments, nodes, map_id=map_id, level=level,
                version=version, nav_lines=nav_lines, home=home,
-               description="DT-generated by scan_to_map2.py")
+               description="DT-generated by map2_converter.py")
     print("Wrote {0}   (Id {1}, Level {2}, Version {3})".format(
         args.out, map_id, level, version))
 
-    if args.amr:
-        make_amr_map2(args.out, run, args.amr, args.real_pose, args.sim_pose)
 
     reference = resolve(args.reference) if args.reference else None
     if reference and os.path.exists(reference):

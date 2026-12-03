@@ -53,8 +53,8 @@ CONFIG = {
 # ------------------------------------------------------------------ 맵 만들기
 
 def load_log(path, one_loop, loop_len):
-    """scan_log.npz -> scan_to_map2 의 scans (한 바퀴만 자를 수 있음)."""
-    import scan_to_map2 as s2m
+    """scan_log.npz -> map2_converter 의 scans (한 바퀴만 자를 수 있음)."""
+    import map2_converter as s2m
     d = np.load(path)
     p = d["poses"].astype(float)
     n = len(p)
@@ -79,7 +79,7 @@ def load_log(path, one_loop, loop_len):
 
 
 def build_map(scans):
-    import scan_to_map2 as s2m
+    import map2_converter as s2m
     pts, _, src = s2m.flatten(scans)
     origins = np.array([s["origin"] for s in scans])
     segs = s2m.extract_segments(pts, seed=0)
@@ -94,9 +94,9 @@ def as_array(segs):
 
 
 def slice_map(stage, lidar_h, robot_h):
-    """모델 단면 맵 Mslice: 라이다 높이 단면 중 홀 쪽을 향한 면 (virtual_mapping 과 같은 규칙)."""
+    """모델 단면 맵 Mslice: 라이다 높이 단면 중 홀 쪽을 향한 면 (virtual_driving 과 같은 규칙)."""
     import map_builder as mb
-    import virtual_mapping as vm
+    import virtual_driving as vm
     items, keepout = vm.collect_geometry(stage)
     obst, faces = [], []
     for it in items:
@@ -299,7 +299,7 @@ def main():
     args = ap.parse_args()
 
     import map_eval as me
-    import scan_to_map2 as s2m
+    import map2_converter as s2m
     mb._init_usd(headless=True)
     run = mb._resolve(args.run)
     out = os.path.join(run, "eval")

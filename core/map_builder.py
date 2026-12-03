@@ -1,6 +1,6 @@
 """가상 맵핑 공용 기능: 맵핑 경로 계산, 로봇 장면 합치기, Isaac Sim 실행.
 
-virtual_mapping.py(메인)와 eval/ 의 평가 스크립트가 가져다 쓴다.
+virtual_driving.py(메인)와 eval/ 의 평가 스크립트가 가져다 쓴다.
 직접 실행하는 파일이 아니다. (예전 dxf_to_usd.py 에서 DXF 와 상관없는 부분만 옮김.
 DXF 방식 원본은 archive/legacy/dxf_to_usd.py)
 
@@ -18,7 +18,7 @@ import sys
 from collections import defaultdict
 
 CONFIG = {
-    "robot": "robots/tr_amr/tr_amr.usd",    # 참고용. 실제로 쓰는 로봇은 virtual_mapping.py 의 CONFIG["robot"]
+    "robot": "robots/tr_amr/tr_amr.usd",    # 참고용. 실제로 쓰는 로봇은 virtual_driving.py 의 CONFIG["robot"]
     "script_dir": "robots/scripts",         # script node 스크립트 폴더 (장면 만들 때 경로 다시 연결)
     "robot_path": "/World/simplerobot",
     "env_path": "/World/Environment",       # 환경 USD 를 붙일 위치
@@ -1084,7 +1084,7 @@ def _open_second_viewport(app, camera_path):
         pass
 
 def open_in_isaac_sim(usd_path, top_view=True, robot_cam_view=True,
-                      robot_cam=None, ext_dir=None, ext_name=None):
+                      robot_cam=None, ext_dir=None, ext_name=None, on_exit=None):
     app = _SIM_APP
     if app is None:
         raise SystemExit("Isaac Sim 을 찾을 수 없습니다. ")
@@ -1126,6 +1126,11 @@ def open_in_isaac_sim(usd_path, top_view=True, robot_cam_view=True,
 
     while app.is_running():
         app.update()
+    if on_exit is not None:          # 창을 닫은 뒤, Isaac Sim 을 끄기 전에 (예: map2 변환)
+        try:
+            on_exit()
+        except Exception as exc:
+            print(f"  ! 종료 후 작업 실패: {exc}")
     app.close()
 
 # ---------------------------------------------------------------- 경로

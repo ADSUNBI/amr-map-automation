@@ -2,7 +2,7 @@
 import sys, json, math, numpy as np
 import os; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'core'))   # map/ 에서 실행
 import map_builder as mb; mb._init_usd(headless=True)
-import virtual_mapping as vm, evaluate_maps as ev, map_eval as me
+import virtual_driving as vm, evaluate_maps as ev, map_eval as me
 from scipy.spatial import ConvexHull
 st = mb.Usd.Stage.Open('sites/tr/tr_flat.usdc')
 items, keepout = vm.collect_geometry(st)
