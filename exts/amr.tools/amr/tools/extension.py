@@ -1,4 +1,4 @@
-"""AMR Tools - map2 export and live driving parameter tuning.
+"""AMR Tools - map2 export, live driving parameter tuning, AMR geometry and sensor.
 
 Exports map2 straight from the scan log held in memory (builtins._scan_log).
 Segment fitting and covariance come from scan_to_map2.py, imported at runtime
@@ -20,11 +20,14 @@ WINDOW_TITLE = "AMR Tools"
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _MAP_DIR = os.path.abspath(os.path.join(_HERE, "..", "..", "..", ".."))
 _CONVERTER = os.path.join(_MAP_DIR, "scan_to_map2.py")
+_ROBOT_BUILDER = os.path.join(_MAP_DIR, "robots", "build_robot.py")
+DEFAULT_SPEC = os.path.join(_MAP_DIR, "robots", "tr_amr", "robot.json")
 
-_OUT_DIR = os.path.join(_MAP_DIR, "output")
+# 실행 스크립트(virtual_mapping.py)가 정한 결과 폴더가 있으면 그곳에 저장
+_OUT_DIR = os.environ.get("AMR_MAP_OUTPUT_DIR") or os.path.join(_MAP_DIR, "output")
 DEFAULT_OUT = os.path.join(_OUT_DIR, "scanned.map2")
 
-# Driving parameters, read live by script_node/amr_driving_script_node.py
+# Driving parameters, read live by robots/scripts/amr_driving_script_node.py
 # through builtins. Keep the defaults in step with DEFAULTS in that file.
 TURN_IN_PLACE = ("amr_turn_in_place", True)
 
@@ -50,12 +53,50 @@ PARAM_GROUPS = [
     ("Safety", [
         ("amr_obstacle_dist", "obstacle stop (m)",      1.5,  0.3,  5.0),
     ]),
-    ("Robot", [
-        ("amr_wheel_radius",  "wheel radius (m)",       0.5,  0.05, 1.0),
-        ("amr_wheel_base",    "wheel base (m)",         1.25, 0.2,  2.5),
-    ]),
+    # Wheel radius / wheel base come from the AMR Geometry section (robot.json).
 ]
 PARAMS = [row for _, rows in PARAM_GROUPS for row in rows]
+
+# AMR geometry and sensor fields: (robot.json section, title, [(key, label), ...])
+GEOM_GROUPS = [
+    ("body", "Body", [
+        ("length",                "length (m)"),
+        ("width",                 "width (m)"),
+        ("height",                "height (m)"),
+        ("ground_clearance",      "ground clearance (m)"),
+    ]),
+    ("wheels", "Wheels", [
+        ("radius",                "wheel radius (m)"),
+        ("width",                 "wheel width (m)"),
+        ("front_rear_distance",   "front-rear distance (m)"),
+        ("side_inset",            "side inset (m)"),
+    ]),
+    ("lidar", "LiDAR", [
+        ("x",                     "x from center (m)"),
+        ("y",                     "y from center (m)"),
+        ("z",                     "height (m)"),
+        ("yaw",                   "yaw (deg)"),
+        ("horizontal_fov",        "horizontal FOV (deg)"),
+        ("horizontal_resolution", "resolution (deg)"),
+        ("min_range",             "min range (m)"),
+        ("max_range",             "max range (m)"),
+    ]),
+    ("lidar2", "LiDAR 2 (same height, FOV and range as LiDAR)", [
+        ("enabled",               "enabled (1 = yes, 0 = no)"),
+        ("x",                     "x from center (m)"),
+        ("y",                     "y from center (m)"),
+        ("yaw",                   "yaw (deg)"),
+    ]),
+]
+
+
+def _load_module(path, name):
+    if not os.path.exists(path):
+        raise FileNotFoundError(path)
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def _load_converter():
@@ -75,6 +116,11 @@ class AmrToolsExtension(omni.ext.IExt):
         self._out_model = ui.SimpleStringModel(DEFAULT_OUT)
         self._status = None
         self._param_models = {}
+        self._geom_models = {}
+        self._geom_spec = None
+        self._spec_model = ui.SimpleStringModel(DEFAULT_SPEC)
+        self._geom_status = None
+        self._geom_info = None
 
         # Seed defaults so the script node works whether or not this
         # extension is enabled - it reads via getattr(builtins, key, default).
@@ -121,6 +167,8 @@ class AmrToolsExtension(omni.ext.IExt):
                         self._build_export_tab()
                     with ui.CollapsableFrame("AMR Params", height=0):
                         self._build_params_tab()
+                    with ui.CollapsableFrame("AMR Geometry & Sensor", height=0):
+                        self._build_geometry_tab()
 
     def _build_export_tab(self):
         with ui.VStack(spacing=6, height=0):
@@ -171,7 +219,119 @@ class AmrToolsExtension(omni.ext.IExt):
             ui.Label("Applied live while driving.", word_wrap=True)
             ui.Spacer(height=2)
 
+    def _build_geometry_tab(self):
+        with ui.VStack(spacing=4, height=0):
+            ui.Spacer(height=2)
+            with ui.HStack(height=24, spacing=6):
+                ui.Label("Spec", width=40)
+                ui.StringField(model=self._spec_model)
+                ui.Button("Load", width=50, clicked_fn=self._on_geom_load)
+
+            for section, title, rows in GEOM_GROUPS:
+                ui.Spacer(height=4)
+                ui.Label(title, height=18, style={"color": 0xFFB0B0B0})
+                for key, label in rows:
+                    with ui.HStack(height=22, spacing=6):
+                        ui.Label(label, width=170)
+                        model = ui.SimpleFloatModel(0.0)
+                        ui.FloatField(model=model)
+                        model.add_value_changed_fn(lambda m: self._update_geom_info())
+                        self._geom_models[(section, key)] = model
+
+            self._geom_info = ui.Label("", word_wrap=True, style={"color": 0xFF888888})
+            ui.Spacer(height=4)
+            with ui.HStack(height=28, spacing=6):
+                ui.Button("Apply to open scene", clicked_fn=self._on_geom_apply)
+                ui.Button("Save robot.json", clicked_fn=self._on_geom_save)
+                ui.Button("Rebuild robot USD", clicked_fn=self._on_geom_rebuild)
+            self._geom_status = ui.Label(
+                "Apply changes the robot in the open scene (stop the simulation first). "
+                "Save + Rebuild writes robot.json and the robot USD used by virtual_mapping.py.",
+                word_wrap=True)
+            ui.Spacer(height=2)
+        self._on_geom_load()
+
     # -------------------------------------------------------------- actions
+
+    def _geom_set_status(self, text):
+        if self._geom_status:
+            self._geom_status.text = text
+        print("[AMR Tools] " + text.replace("\n", " | "))
+
+    def _spec_path(self):
+        return self._spec_model.get_value_as_string().strip() or DEFAULT_SPEC
+
+    def _spec_from_fields(self):
+        import copy
+        spec = copy.deepcopy(self._geom_spec or {})
+        for (section, key), model in self._geom_models.items():
+            spec.setdefault(section, {})[key] = round(float(model.get_value_as_float()), 4)
+        return spec
+
+    def _update_geom_info(self):
+        if not self._geom_info or not self._geom_spec:
+            return
+        try:
+            b = _load_module(_ROBOT_BUILDER, "_build_robot")
+            d = b.derived(self._spec_from_fields())
+            self._geom_info.text = ("wheel track {:.2f} m, route clearance radius {:.2f} m. "
+                                    "After changing size or LiDAR height, re-run virtual_mapping.py "
+                                    "(route and slice height use these).").format(
+                                        d["wheel_track"], d["robot_radius"])
+        except Exception:
+            pass
+
+    def _on_geom_load(self):
+        try:
+            b = _load_module(_ROBOT_BUILDER, "_build_robot")
+            self._geom_spec = b.load_spec(self._spec_path())
+            for (section, key), model in self._geom_models.items():
+                model.set_value(float(self._geom_spec.get(section, {}).get(key, 0.0)))
+            self._update_geom_info()
+            self._geom_set_status("Loaded " + os.path.relpath(self._spec_path(), _MAP_DIR))
+        except Exception as exc:
+            self._geom_set_status("Load failed: " + str(exc))
+
+    def _on_geom_apply(self):
+        try:
+            import omni.timeline
+            if omni.timeline.get_timeline_interface().is_playing():
+                self._geom_set_status("Stop the simulation first, then Apply.")
+                return
+            stage = omni.usd.get_context().get_stage()
+            if stage is None or not stage.GetPrimAtPath("/World/simplerobot").IsValid():
+                self._geom_set_status("No robot (/World/simplerobot) in the open scene.")
+                return
+            b = _load_module(_ROBOT_BUILDER, "_build_robot")
+            spec = self._spec_from_fields()
+            summary = b.apply_spec(stage, spec)
+            d = b.derived(spec)
+            setattr(builtins, "amr_wheel_radius", float(spec["wheels"]["radius"]))
+            setattr(builtins, "amr_wheel_base", float(d["wheel_track"]))
+            self._geom_set_status("Applied to open scene (not saved): " + summary
+                                  + "\nPress Play to drive with it. Save + Rebuild to keep it.")
+        except Exception as exc:
+            self._geom_set_status("Apply failed: " + str(exc))
+
+    def _on_geom_save(self):
+        try:
+            b = _load_module(_ROBOT_BUILDER, "_build_robot")
+            spec = self._spec_from_fields()
+            b.save_spec(spec, self._spec_path())
+            self._geom_spec = spec
+            self._geom_set_status("Saved " + os.path.relpath(self._spec_path(), _MAP_DIR))
+        except Exception as exc:
+            self._geom_set_status("Save failed: " + str(exc))
+
+    def _on_geom_rebuild(self):
+        try:
+            self._on_geom_save()
+            b = _load_module(_ROBOT_BUILDER, "_build_robot")
+            out = b.build(self._spec_path())
+            self._geom_set_status("Rebuilt " + os.path.relpath(out, _MAP_DIR)
+                                  + ". Re-run virtual_mapping.py to drive with it.")
+        except Exception as exc:
+            self._geom_set_status("Rebuild failed: " + str(exc))
 
     def _on_reset(self):
         for key, _, default, _, _ in PARAMS:
@@ -211,28 +371,20 @@ class AmrToolsExtension(omni.ext.IExt):
         offset = getattr(builtins, "_lidar_off", (0.0, 0.0))
 
         # Same transform scan_to_map2.load_scans does for the NPZ, applied to
-        # the in-memory log: pose + local points -> world frame.
+        # the in-memory log. Entries are (x, y, yaw, robot-frame points,
+        # sensor x, sensor y); older 4-tuples are single-LiDAR, sensor-frame.
         world_scans = []
-        for rx, ry, yaw, local in scans:
-            if len(local) == 0:
-                continue
+        for entry in scans:
+            rx, ry, yaw, local = entry[:4]
             pts = np.asarray(local, dtype=np.float64).reshape(-1, 2)
-            cos_y, sin_y = math.cos(yaw), math.sin(yaw)
-
-            ox = rx + offset[0] * cos_y - offset[1] * sin_y
-            oy = ry + offset[0] * sin_y + offset[1] * cos_y
-
-            lx = pts[:, 0] + offset[0]
-            ly = pts[:, 1] + offset[1]
-            wx = lx * cos_y - ly * sin_y + rx
-            wy = lx * sin_y + ly * cos_y + ry
-
-            world = np.column_stack([wx, wy])
-            world_scans.append({
-                "origin": np.array([ox, oy]),
-                "world": world,
-                "ranges": np.hypot(world[:, 0] - ox, world[:, 1] - oy),
-            })
+            if len(entry) >= 6:
+                sx, sy = float(entry[4]), float(entry[5])
+            else:
+                sx, sy = float(offset[0]), float(offset[1])
+                pts = pts + np.array([sx, sy])
+            scan = conv.scan_to_world(rx, ry, yaw, pts, sx, sy)
+            if scan is not None:
+                world_scans.append(scan)
 
         if not world_scans:
             return "Scan log holds no usable points."

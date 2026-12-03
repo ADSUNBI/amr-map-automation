@@ -57,6 +57,7 @@ DEFAULTS = {
 MIN_DRIVE_SPEED = 0.05  # m/s, so braking never stalls short of the node
 SETTLE_TIMEOUT = 3.0    # s, move on even if the body never reads fully still
 ARRIVE_EPS = 0.005      # m, along-track distance treated as on the node
+LATERAL_TOL = 0.20      # m, sideways miss accepted at the end of a line; more -> re-approach
 STOP_SPEED = 0.03       # m/s, measured speed that counts as stopped
 FINAL_TIMEOUT = 3.0     # s, accept the stop if it keeps hovering in tolerance
 REVERSE_SPEED = 0.1     # m/s, cap when backing onto an overshot node
@@ -183,10 +184,20 @@ def nav_step(nav, pose, target, front, p, dt, speed=0.0, yaw_rate=0.0):
     along = dx * ux + dy * uy                   # distance left along the line
     cross = ux * (y - sy) - uy * (x - sx)       # + = left of the line
 
+    # Reached the end of the line but beside the node: along is ~0, so the
+    # speed command is 0, yet dist stays above the tolerance. A differential
+    # drive cannot move sideways, so without this it waits there forever.
+    # A small sideways miss is accepted (and reported as the miss distance);
+    # a large one is fixed by turning towards the node and driving again.
+    side_miss = abs(along) <= ARRIVE_EPS and dist > p["amr_pos_tol"]
+    if side_miss and dist > LATERAL_TOL:
+        _restart_align(nav, x, y)
+        return 0.0, 0.0, events
+
     # Arrived = on the node within tolerance AND actually stopped. Checking
     # the measured speed (not the command) matters: the wheels lag the
     # command, so a robot told to stop on the node still rolls past it.
-    if abs(along) <= p["amr_pos_tol"] and dist <= p["amr_pos_tol"]:
+    if abs(along) <= p["amr_pos_tol"] and (dist <= p["amr_pos_tol"] or side_miss):
         nav["final_t"] = nav.get("final_t", 0.0) + dt
         if speed <= STOP_SPEED or nav["final_t"] >= FINAL_TIMEOUT:
             nav["final_t"] = 0.0
@@ -328,6 +339,20 @@ def setup(db: og.Database):
     builtins._lidar_nav = _range_sensor.acquire_lidar_sensor_interface()
 
     stage = omni.usd.get_context().get_stage()
+
+    # Robot-specific values written by robots/build_robot.py (amr:param:<key>).
+    # They replace DEFAULTS at start; AMR Tools sliders can still change them.
+    robot = stage.GetPrimAtPath(ROBOT)
+    if robot and robot.IsValid():
+        used = []
+        for key in DEFAULTS:
+            attr = robot.GetAttribute("amr:param:" + key)
+            if attr and attr.IsValid() and attr.Get() is not None:
+                setattr(builtins, key, float(attr.Get()))
+                used.append(key[4:] + "=" + str(round(float(attr.Get()), 3)))
+        if used:
+            db.log_warning("NAV: robot params " + ", ".join(used))
+
     nodes = {}
     scope = stage.GetPrimAtPath("/World/Environment/Waypoints")
     if scope and scope.IsValid():

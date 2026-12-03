@@ -1,0 +1,52 @@
+{
+  "name": "special_amr",
+  "template": "../mobile.usd",
+  "_doc": "특수물류용 AMR (STEP 외관). 물리·주행은 상자 로봇(아래 치수)으로 근사하고, 겉모양만 amr.urdf 메시를 씌운다. 값을 바꾸고 build_robot.py robots/special_amr/robot.json 을 다시 실행. 단위 m, 도.",
+  "visual": {
+    "urdf": "amr.urdf",
+    "yaw": 0.0,
+    "offset": [0.0, 0.0, 0.0],
+    "hide_box": true,
+    "_source": "amr_full.zip (STEP 원본 형상). URDF 옆에 meshes/visual, meshes/collision 폴더 필요. 앞이 +X 라는 건 가정 - 반대면 yaw 180"
+  },
+  "body": {
+    "length": 0.97,
+    "width": 0.531,
+    "height": 0.508,
+    "ground_clearance": 0.04,
+    "_source": "STEP 외형 970 x 531 x 508 mm. 바닥 간격은 가정"
+  },
+  "wheels": {
+    "radius": 0.075,
+    "width": 0.07,
+    "front_rear_distance": 0.4,
+    "side_inset": 0.017,
+    "_source": "STEP: 구동륜 Ø150, 폭 70, track 427 mm (side_inset 은 좌우 간격 0.427 m 가 나오게 계산). 실제는 구동륜 2 + 캐스터 4지만 시뮬레이션은 바퀴 4개 차동 조향으로 근사, 앞뒤 간격은 임의"
+  },
+  "lidar": {
+    "x": 0.495,
+    "y": 0.0,
+    "z": 0.2,
+    "yaw": 0.0,
+    "horizontal_fov": 270.0,
+    "horizontal_resolution": 0.1667,
+    "min_range": 0.05,
+    "max_range": 40.0,
+    "_source": "확인 필요: 이 AMR 의 LiDAR 모델·높이 모름. 시야·분해능은 tr_amr(nanoScan3) 값을 임시로 씀. 상자 차체에 막히지 않게 앞면 바로 바깥(L/2 + 0.01)에 둠"
+  },
+  "lidar2": {
+    "enabled": 1.0,
+    "x": -0.495,
+    "y": 0.0,
+    "yaw": 180.0,
+    "_source": "확인 필요 (뒤 스캐너 유무 모름)"
+  },
+  "drive": {
+    "max_speed": 1.0,
+    "accel": 0.5,
+    "max_turn_rate": 0.8,
+    "obstacle_dist": 0.8,
+    "_source": "확인 필요 (tr_amr 값 복사)"
+  },
+  "planning_margin": 0.05
+}

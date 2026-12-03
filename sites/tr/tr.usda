@@ -1,0 +1,3147 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (2.9383509410271356, 0.44260150056948194, 4.5913842243555205)
+                double3 target = (-2.875450456051809, 2.4839578247247274, 0.6438339046183614)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./tr.usda"
+        }
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "Environment"
+    doc = "TR 현장 3D 모델. 경계 패널, 반사띠 고깔, 설비 E1~E6 (Equipment 아래에 모델링). 좌표 = TR_output_1021_new.map2"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Environment" (
+    customData = {
+        string source = "TR_output_1021_new.map2 (map.map2) 좌표계, 단위 m"
+    }
+)
+{
+    def Scope "Walls"
+    {
+        def Cube "Panel_000" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "origin"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = 167.3994
+            float3 xformOp:scale = (1.636004, 0.05, 0.4)
+            double3 xformOp:translate = (-10.83384616256235, 13.839947861734252, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_001" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "origin"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = 168.43263
+            float3 xformOp:scale = (1.4098343, 0.05, 0.4)
+            double3 xformOp:translate = (-8.862086999506465, 13.378842240119104, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_002" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "origin"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = 168.64302
+            float3 xformOp:scale = (1.8388051, 0.05, 0.4)
+            double3 xformOp:translate = (-7.134876966053974, 13.056960482181433, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_003" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "origin"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = 165.95418
+            float3 xformOp:scale = (1.7400234, 0.05, 0.4)
+            double3 xformOp:translate = (-5.2263325527182385, 12.587702547979193, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_004" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "origin"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = 167.89938
+            float3 xformOp:scale = (1.9129028, 0.05, 0.4)
+            double3 xformOp:translate = (-3.303859273733989, 12.125644524708097, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_005" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "origin"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = 167.34572
+            float3 xformOp:scale = (1.8574172, 0.05, 0.4)
+            double3 xformOp:translate = (-1.3536733092282174, 11.692242741916198, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_006" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "origin"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = 165.75351
+            float3 xformOp:scale = (1.8903354, 0.05, 0.4)
+            double3 xformOp:translate = (0.6584523473942266, 11.222131149818793, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_007" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "origin"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = 170.76389
+            float3 xformOp:scale = (1.590622, 0.05, 0.4)
+            double3 xformOp:translate = (2.6698125814455063, 10.782125882763198, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_008" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "origin"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = 165.50436
+            float3 xformOp:scale = (1.7091064, 0.05, 0.4)
+            double3 xformOp:translate = (4.42150765578683, 10.394104167906656, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_009" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = 176.08223
+            float3 xformOp:scale = (1.7899829, 0.05, 0.4)
+            double3 xformOp:translate = (-12.658791883162948, 14.09779157847593, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_010" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "line"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.55, 0.55, 0.58)]
+            double size = 1
+            float xformOp:rotateZ = 77.1994
+            float3 xformOp:scale = (28.860981, 0.05, 0.4)
+            double3 xformOp:translate = (2.269978676172238, -4.07778896633761, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_011" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "connect"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -101.444496
+            float3 xformOp:scale = (1.1606773, 0.05, 0.4)
+            double3 xformOp:translate = (-14.220752934120151, 10.881460465653895, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_012" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "connect"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -103.631905
+            float3 xformOp:scale = (0.34368154, 0.05, 0.4)
+            double3 xformOp:translate = (-15.537195747840025, 4.459592082560006, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_013" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "connect"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -103.63444
+            float3 xformOp:scale = (1.632402, 0.05, 0.4)
+            double3 xformOp:translate = (-15.817195487358584, 3.3049931565403323, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_014" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "connect"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -103.631226
+            float3 xformOp:scale = (1.5954392, 0.05, 0.4)
+            double3 xformOp:translate = (-16.24479581768499, 1.5422417945498588, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_015" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -76.11973
+            float3 xformOp:scale = (1.9066767, 0.05, 0.4)
+            double3 xformOp:translate = (-18.484369978109754, -9.89539734629249, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_016" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -103.21488
+            float3 xformOp:scale = (1.7917463, 0.05, 0.4)
+            double3 xformOp:translate = (-18.477337988610866, -7.830134905042132, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_017" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -13.893758
+            float3 xformOp:scale = (1.7945024, 0.05, 0.4)
+            double3 xformOp:translate = (-17.104103056941952, -11.132518566240133, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_018" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -102.88039
+            float3 xformOp:scale = (1.8684138, 0.05, 0.4)
+            double3 xformOp:translate = (-18.03242093938474, -5.913927091109177, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_019" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -103.779015
+            float3 xformOp:scale = (1.5450646, 0.05, 0.4)
+            double3 xformOp:translate = (-17.625980539485912, -4.089045556090354, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_020" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -104.415085
+            float3 xformOp:scale = (1.6176267, 0.05, 0.4)
+            double3 xformOp:translate = (-17.202162940912004, -2.086826376265231, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_021" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -103.401634
+            float3 xformOp:scale = (2.0342953, 0.05, 0.4)
+            double3 xformOp:translate = (-16.668569232044486, -0.2225556102334754, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_022" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -9.426828
+            float3 xformOp:scale = (1.9372616, 0.05, 0.4)
+            double3 xformOp:translate = (-15.148644697384816, -11.528212389448852, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_023" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -100.215294
+            float3 xformOp:scale = (1.4649215, 0.05, 0.4)
+            double3 xformOp:translate = (-15.36710370784209, 5.345983684745352, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_024" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -100.708115
+            float3 xformOp:scale = (1.7625929, 0.05, 0.4)
+            double3 xformOp:translate = (-14.925314662153124, 7.300995145132599, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_025" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -102.80344
+            float3 xformOp:scale = (0.91423136, 0.05, 0.4)
+            double3 xformOp:translate = (-14.642178401977793, 8.745490173012564, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_026" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -11.44885
+            float3 xformOp:scale = (0.72798526, 0.05, 0.4)
+            double3 xformOp:translate = (-14.233912325929735, -13.295552557445438, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_027" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -11.679553
+            float3 xformOp:scale = (1.7541188, 0.05, 0.4)
+            double3 xformOp:translate = (-13.61956094563075, -15.634332377934395, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_028" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -99.47882
+            float3 xformOp:scale = (1.198666, 0.05, 0.4)
+            double3 xformOp:translate = (-14.464558663324562, 9.57326707700268, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_029" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -94.21879
+            float3 xformOp:scale = (0.75715154, 0.05, 0.4)
+            double3 xformOp:translate = (-14.078182260259636, 11.824689129779447, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_030" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -105.51616
+            float3 xformOp:scale = (2.1984215, 0.05, 0.4)
+            double3 xformOp:translate = (-14.20343887615115, -14.366462246582405, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_031" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -98.85452
+            float3 xformOp:scale = (1.6040161, 0.05, 0.4)
+            double3 xformOp:translate = (-13.81405205892806, 13.243798153416202, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_032" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -10.071412
+            float3 xformOp:scale = (1.7057852, 0.05, 0.4)
+            double3 xformOp:translate = (-11.768521886923947, -15.96496476395833, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_033" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -11.90884
+            float3 xformOp:scale = (1.696105, 0.05, 0.4)
+            double3 xformOp:translate = (-9.945658878734964, -16.32076192899585, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_034" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -13.358611
+            float3 xformOp:scale = (1.8641379, 0.05, 0.4)
+            double3 xformOp:translate = (-8.027226128414043, -16.708673575817397, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_035" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -14.318226
+            float3 xformOp:scale = (1.7346843, 0.05, 0.4)
+            double3 xformOp:translate = (-6.149982681174636, -17.175723427781648, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_036" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -11.053959
+            float3 xformOp:scale = (1.8437061, 0.05, 0.4)
+            double3 xformOp:translate = (-4.232143334245712, -17.60818617628745, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_037" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -10.947183
+            float3 xformOp:scale = (1.8461958, 0.05, 0.4)
+            double3 xformOp:translate = (-2.2423476003131375, -18.005845066536207, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_038" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "map"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = -104.47582
+            float3 xformOp:scale = (1.5869815, 0.05, 0.4)
+            double3 xformOp:translate = (-14.411556330517227, -12.424250715009642, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Panel_039" (
+            apiSchemas = ["PhysicsCollisionAPI"]
+            customData = {
+                string source = "filler"
+            }
+        )
+        {
+            color3f[] primvars:displayColor = [(0.03, 0.03, 0.03)]
+            double size = 1
+            float xformOp:rotateZ = 83.926384
+            float3 xformOp:scale = (0.20887245, 0.05, 0.4)
+            double3 xformOp:translate = (-14.552409669247712, 9.084495154984952, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Cones"
+    {
+        def Xform "Cone_000"
+        {
+            double3 xformOp:translate = (5.4649, 10.0971, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_001"
+        {
+            double3 xformOp:translate = (3.4538, 10.5976, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_002"
+        {
+            double3 xformOp:translate = (1.6317, 10.9454, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_003"
+        {
+            double3 xformOp:translate = (-0.3355, 11.439, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_004"
+        {
+            double3 xformOp:translate = (-2.3002, 11.8769, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_005"
+        {
+            double3 xformOp:translate = (-4.2713, 12.3137, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_006"
+        {
+            double3 xformOp:translate = (-6.2318, 12.836, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_007"
+        {
+            double3 xformOp:translate = (-8.0337, 13.1889, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_008"
+        {
+            double3 xformOp:translate = (-9.8404, 13.6028, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_009"
+        {
+            double3 xformOp:translate = (-11.6679, 14.0049, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_010"
+        {
+            double3 xformOp:translate = (-13.6532, 14.1409, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_011"
+        {
+            double3 xformOp:translate = (-0.9738, -18.2416, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_012"
+        {
+            double3 xformOp:translate = (-16.1636, -11.3343, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_013"
+        {
+            double3 xformOp:translate = (-12.6797, -15.7893, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_014"
+        {
+            double3 xformOp:translate = (-10.8474, -16.1054, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_015"
+        {
+            double3 xformOp:translate = (-9.0195, -16.4702, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_016"
+        {
+            double3 xformOp:translate = (-7.0494, -16.9184, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_017"
+        {
+            double3 xformOp:translate = (-5.2178, -17.3864, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_018"
+        {
+            double3 xformOp:translate = (-3.2332, -17.7832, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_019"
+        {
+            double3 xformOp:translate = (-13.9691, 12.3239, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_020"
+        {
+            double3 xformOp:translate = (-14.3312, 10.2097, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_021"
+        {
+            double3 xformOp:translate = (-14.728, 8.2282, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_022"
+        {
+            double3 xformOp:translate = (-15.1386, 6.2464, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_023"
+        {
+            double3 xformOp:translate = (-15.577, 4.1895, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_024"
+        {
+            double3 xformOp:translate = (-16.0089, 2.4087, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_025"
+        {
+            double3 xformOp:translate = (-16.587, 0.654, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_026"
+        {
+            double3 xformOp:translate = (-16.9283, -1.2637, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_027"
+        {
+            double3 xformOp:translate = (-17.3985, -3.1105, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_028"
+        {
+            double3 xformOp:translate = (-17.7927, -4.927, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_029"
+        {
+            double3 xformOp:translate = (-18.2323, -6.897, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_030"
+        {
+            double3 xformOp:translate = (-18.6733, -8.836, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Cone_031"
+        {
+            double3 xformOp:translate = (-18.1003, -10.8538, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cone "Body" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45
+                color3f[] primvars:displayColor = [(1, 0.45, 0.05)]
+                double radius = 0.1962
+                double3 xformOp:translate = (0, 0, 0.225)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "ReflectorBand" (
+                apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                custom bool ant:reflector = 1
+                uniform token axis = "Z"
+                double height = 0.1
+                color3f[] primvars:displayColor = [(0.95, 0.95, 0.95)]
+                double radius = 0.11300000000000002
+                double3 xformOp:translate = (0, 0, 0.25)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    def Scope "Reflectors"
+    {
+        def Xform "R_000"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_000/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (5.4649, 10.0971, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_001"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_001/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (3.4538, 10.5976, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_002"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_002/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (1.6317, 10.9454, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_003"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_003/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-0.3355, 11.439, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_004"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_004/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-2.3002, 11.8769, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_005"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_005/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-4.2713, 12.3137, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_006"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_006/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-6.2318, 12.836, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_007"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_007/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-8.0337, 13.1889, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_008"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_008/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-9.8404, 13.6028, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_009"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_009/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-11.6679, 14.0049, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_010"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_010/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-13.6532, 14.1409, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_011"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_011/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-0.9738, -18.2416, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_012"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_012/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-16.1636, -11.3343, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_013"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_013/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-12.6797, -15.7893, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_014"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_014/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-10.8474, -16.1054, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_015"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_015/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-9.0195, -16.4702, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_016"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_016/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-7.0494, -16.9184, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_017"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_017/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-5.2178, -17.3864, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_018"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_018/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-3.2332, -17.7832, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_019"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_019/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-13.9691, 12.3239, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_020"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_020/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-14.3312, 10.2097, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_021"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_021/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-14.728, 8.2282, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_022"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_022/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-15.1386, 6.2464, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_023"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_023/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-15.577, 4.1895, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_024"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_024/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-16.0089, 2.4087, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_025"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_025/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-16.587, 0.654, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_026"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_026/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-16.9283, -1.2637, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_027"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_027/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-17.3985, -3.1105, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_028"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_028/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-17.7927, -4.927, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_029"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_029/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-18.2323, -6.897, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_030"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_030/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-18.6733, -8.836, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "R_031"
+        {
+            custom rel ant:body = </Environment/Cones/Cone_031/ReflectorBand>
+            custom bool ant:reflector = 1
+            double3 xformOp:translate = (-18.1003, -10.8538, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Scope "EquipmentGuides"
+    {
+        def BasisCurves "E1"
+        {
+            custom bool ant:keepOut = 1
+            int[] curveVertexCounts = [7]
+            point3f[] points = [(2.3065, 8.2488, 0.01), (0.4986, 8.6025, 0.01), (0.402, 8.5845, 0.01), (0.2102, 7.4457, 0.01), (0.2278, 7.3505, 0.01), (1.9832, 7.0953, 0.01), (2.3065, 8.2488, 0.01)]
+            color3f[] primvars:displayColor = [(0.12, 0.47, 0.71)]
+            uniform token purpose = "guide"
+            uniform token type = "linear"
+            float[] widths = [0.03]
+        }
+
+        def BasisCurves "E2"
+        {
+            custom bool ant:keepOut = 1
+            int[] curveVertexCounts = [8]
+            point3f[] points = [(2.7712, 3.3299, 0.01), (2.9588, 3.9502, 0.01), (2.8295, 4.0223, 0.01), (1.7465, 4.2714, 0.01), (1.6201, 3.6737, 0.01), (1.6059, 3.5842, 0.01), (2.6582, 3.3531, 0.01), (2.7712, 3.3299, 0.01)]
+            color3f[] primvars:displayColor = [(0.12, 0.47, 0.71)]
+            uniform token purpose = "guide"
+            uniform token type = "linear"
+            float[] widths = [0.03]
+        }
+
+        def BasisCurves "E3"
+        {
+            custom bool ant:keepOut = 1
+            int[] curveVertexCounts = [8]
+            point3f[] points = [(-3.9561, 3.4592, 0.01), (-4.2434, 2.4873, 0.01), (-4.218, 2.4071, 0.01), (-2.9417, 2.0701, 0.01), (-2.8976, 2.1462, 0.01), (-2.6783, 3.1155, 0.01), (-2.8358, 3.1936, 0.01), (-3.9561, 3.4592, 0.01)]
+            color3f[] primvars:displayColor = [(0.12, 0.47, 0.71)]
+            uniform token purpose = "guide"
+            uniform token type = "linear"
+            float[] widths = [0.03]
+        }
+
+        def BasisCurves "E4"
+        {
+            custom bool ant:keepOut = 1
+            int[] curveVertexCounts = [6]
+            point3f[] points = [(-4.9861, -7.4027, 0.01), (-2.9817, -7.7942, 0.01), (-2.7013, -6.4127, 0.01), (-4.7072, -6.0317, 0.01), (-4.7622, -6.0566, 0.01), (-4.9861, -7.4027, 0.01)]
+            color3f[] primvars:displayColor = [(0.12, 0.47, 0.71)]
+            uniform token purpose = "guide"
+            uniform token type = "linear"
+            float[] widths = [0.03]
+        }
+
+        def BasisCurves "E5"
+        {
+            custom bool ant:keepOut = 1
+            int[] curveVertexCounts = [7]
+            point3f[] points = [(2.7481, 1.8341, 0.01), (2.477, 0.7943, 0.01), (2.4967, 0.7712, 0.01), (3.1975, 0.5941, 0.01), (3.3058, 0.5941, 0.01), (3.5875, 1.8341, 0.01), (2.7481, 1.8341, 0.01)]
+            color3f[] primvars:displayColor = [(0.12, 0.47, 0.71)]
+            uniform token purpose = "guide"
+            uniform token type = "linear"
+            float[] widths = [0.03]
+        }
+
+        def BasisCurves "E6"
+        {
+            custom bool ant:keepOut = 1
+            int[] curveVertexCounts = [8]
+            point3f[] points = [(1.8424, -5.8468, 0.01), (1.0471, -5.8468, 0.01), (1.027, -5.9053, 0.01), (0.7839, -6.9034, 0.01), (0.8052, -6.9352, 0.01), (1.2825, -7.0129, 0.01), (1.5775, -7.0129, 0.01), (1.8424, -5.8468, 0.01)]
+            color3f[] primvars:displayColor = [(0.12, 0.47, 0.71)]
+            uniform token purpose = "guide"
+            uniform token type = "linear"
+            float[] widths = [0.03]
+        }
+    }
+
+    def Scope "Equipment"
+    {
+        def Xform "E1" (
+            customData = {
+                string footprint_m = "1.93 x 1.28"
+                double height_m_assumed = 1.2
+                string kind = "큰 박스"
+            }
+            doc = "E1 자리: 바닥 1.93 x 1.28 m (로컬 x = 긴 변). | 큰 박스: 1.93 x 1.28 x 1.2 m 상자 (높이 가정)"
+        )
+        {
+            float xformOp:rotateZ = -9.5602
+            double3 xformOp:translate = (1.254826537604978, 7.826329671660839, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Cube "Box" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.72, 0.55, 0.36)]
+                double size = 1
+                float3 xformOp:scale = (1.93, 1.28, 1.2)
+                double3 xformOp:translate = (0, 0, 0.6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "E2" (
+            customData = {
+                string footprint_m = "1.25 x 0.70"
+                double height_m_assumed = 1.2
+                string kind = "큰 박스"
+            }
+            doc = "E2 자리: 바닥 1.25 x 0.70 m (로컬 x = 긴 변). | 큰 박스: 1.25 x 0.70 x 1.2 m 상자 (높이 가정)"
+        )
+        {
+            float xformOp:rotateZ = -12.386332
+            double3 xformOp:translate = (2.283185461401215, 3.7944973865534344, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Cube "Box" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.72, 0.55, 0.36)]
+                double size = 1
+                float3 xformOp:scale = (1.25, 0.7, 1.2)
+                double3 xformOp:translate = (0, 0, 0.6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "E3" (
+            customData = {
+                string footprint_m = "1.39 x 1.11"
+                double height_m_assumed = 0.75
+                string kind = "롤러 컨베이어"
+            }
+            doc = "E3 자리: 바닥 1.39 x 1.11 m (로컬 x = 긴 변). | 롤러 컨베이어: 1.39 x 1.11 m, 하부 덮개 0.65 m + 롤러 0.75 m (맵에서 LiDAR 높이에 닫힌 사각형으로 보여 하부를 막힌 것으로 둠)"
+        )
+        {
+            float xformOp:rotateZ = -14.791061
+            double3 xformOp:translate = (-3.448288810833637, 2.7795931475757545, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def "ConveyorBelt_A49" (
+                prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Props/Conveyors/ConveyorBelt_A49.usd@
+            )
+            {
+                quatd xformOp:orient:snap = (1, 0, 0, 0)
+                double3 xformOp:scale = (1.3052501567173531, 1.0235425242900984, 1)
+                double3 xformOp:translate = (-0.5128694449519098, -0.0009843628287535267, 7.84036637924146e-8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient:snap", "xformOp:scale", "xformOp:rotateXYZ"]
+
+                over "Sorter"
+                {
+                    over "ActionGraph" (
+                        active = false
+                    )
+                    {
+                        int2 fileFormatVersion = (1, 9)
+
+                        over "multiply"
+                        {
+                            int node:typeVersion = 2
+                        }
+
+                        over "multiply_01"
+                        {
+                            int node:typeVersion = 2
+                        }
+
+                        over "on_tick"
+                        {
+                            int node:typeVersion = 2
+                            custom double state:accumulatedSeconds
+                            custom uint state:frameCount
+                        }
+
+                        over "to_float"
+                        {
+                            custom token inputs:role (
+                                allowedTokens = ["None", "Color", "Normal", "Point", "Quaternion", "TexCoord", "Vector"]
+                            )
+                        }
+
+                        over "rotate_vector"
+                        {
+                            custom token inputs:rotationOrder (
+                                allowedTokens = ["XYZ", "XZY", "YXZ", "YZX", "ZXY", "ZYX"]
+                            )
+                        }
+                    }
+
+                    over "SM_ConveyorBelt_A47_Mechanism_02" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+
+                        over "SM_ConveyorBelt_A47_Wheel01_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel02_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel03_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel04_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel05_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel06_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel07_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel08_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel09_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel10_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel11_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel12_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel13_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel14_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel15_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel16_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel17_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel18_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel19_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel20_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel21_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel22_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel23_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel24_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel25_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel26_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel27_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel28_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel29_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel30_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+                    }
+
+                    over "SM_ConveyorBelt_A47_SorterBand01_02" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+
+                    over "SM_ConveyorBelt_A47_SorterBand02_02" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+
+                    over "SM_ConveyorBelt_A47_SorterBand03_02" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+
+                    over "SM_ConveyorBelt_A47_SorterBand04_02" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+
+                    over "SM_ConveyorBelt_A47_SorterBand05_02" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+
+                    over "Sorter_physics"
+                    {
+                        bool physics:rigidBodyEnabled = 0
+
+                        over "SM_ConveyorBelt_A47_Band01_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band02_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band03_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band04_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band05_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band06_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band07_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band08_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band09_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band10_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band11_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band12_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_SorterRoller01_02" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_SorterRoller02_02" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_SorterRoller03_02" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_SorterRoller04_02" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_SorterRoller05_02" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_SorterRoller06_02" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+                    }
+                }
+
+                over "SM_ConveyorBelt_A49_Decal_02" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                )
+                {
+                    uniform token physics:approximation = "none"
+                    bool physics:collisionEnabled = 1
+                }
+
+                over "SM_ConveyorBelt_A49_02" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                )
+                {
+                    uniform token physics:approximation = "none"
+                    bool physics:collisionEnabled = 1
+                }
+            }
+        }
+
+        def Xform "E4" (
+            customData = {
+                string footprint_m = "2.09 x 1.41"
+                double height_m_assumed = 0.75
+                string kind = "롤러 컨베이어"
+            }
+            doc = "E4 자리: 바닥 2.09 x 1.41 m (로컬 x = 긴 변). | 롤러 컨베이어: 2.09 x 1.41 m, 하부 덮개 0.65 m + 롤러 0.75 m (맵에서 LiDAR 높이에 닫힌 사각형으로 보여 하부를 막힌 것으로 둠)"
+        )
+        {
+            float xformOp:rotateZ = -11.0518875
+            double3 xformOp:translate = (-3.8624933578494502, -6.904029275794223, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def "ConveyorBelt_A49" (
+                prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Props/Conveyors/ConveyorBelt_A49.usd@
+            )
+            {
+                quatd xformOp:orient:snap = (1, 0, 0, 0)
+                double3 xformOp:scale = (1.962570379524653, 1.300175638963098, 1)
+                double3 xformOp:translate = (-0.7711490215463972, -0.001250406836526552, 7.84036637924146e-8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient:snap", "xformOp:scale", "xformOp:rotateXYZ"]
+
+                over "Sorter"
+                {
+                    over "ActionGraph" (
+                        active = false
+                    )
+                    {
+                        int2 fileFormatVersion = (1, 9)
+
+                        over "multiply_01"
+                        {
+                            int node:typeVersion = 2
+                        }
+
+                        over "multiply"
+                        {
+                            int node:typeVersion = 2
+                        }
+
+                        over "on_tick"
+                        {
+                            int node:typeVersion = 2
+                            custom double state:accumulatedSeconds
+                            custom uint state:frameCount
+                        }
+
+                        over "rotate_vector"
+                        {
+                            custom token inputs:rotationOrder (
+                                allowedTokens = ["XYZ", "XZY", "YXZ", "YZX", "ZXY", "ZYX"]
+                            )
+                        }
+
+                        over "to_float"
+                        {
+                            custom token inputs:role (
+                                allowedTokens = ["None", "Color", "Normal", "Point", "Quaternion", "TexCoord", "Vector"]
+                            )
+                        }
+                    }
+
+                    over "SM_ConveyorBelt_A47_Mechanism_02" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+
+                        over "SM_ConveyorBelt_A47_Wheel01_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel02_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel03_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel04_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel05_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel06_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel07_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel08_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel09_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel10_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel11_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel12_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel13_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel14_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel15_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel16_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel17_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel18_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel19_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel20_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel21_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel22_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel23_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel24_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel25_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel26_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel27_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel28_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel29_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Wheel30_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+                    }
+
+                    over "SM_ConveyorBelt_A47_SorterBand01_02" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+
+                    over "SM_ConveyorBelt_A47_SorterBand02_02" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+
+                    over "SM_ConveyorBelt_A47_SorterBand03_02" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+
+                    over "SM_ConveyorBelt_A47_SorterBand04_02" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+
+                    over "SM_ConveyorBelt_A47_SorterBand05_02" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+
+                    over "Sorter_physics"
+                    {
+                        bool physics:rigidBodyEnabled = 0
+
+                        over "SM_ConveyorBelt_A47_Band01_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band02_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band03_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band04_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band05_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band06_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band07_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band08_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band09_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band10_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band11_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_Band12_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_SorterRoller01_02" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_SorterRoller02_02" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_SorterRoller03_02" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_SorterRoller04_02" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_SorterRoller05_02" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+
+                        over "SM_ConveyorBelt_A47_SorterRoller06_02" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                            bool physics:collisionEnabled = 1
+                        }
+                    }
+                }
+
+                over "SM_ConveyorBelt_A49_Decal_02" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                )
+                {
+                    uniform token physics:approximation = "none"
+                    bool physics:collisionEnabled = 1
+                }
+
+                over "SM_ConveyorBelt_A49_02" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                )
+                {
+                    uniform token physics:approximation = "none"
+                    bool physics:collisionEnabled = 1
+                }
+            }
+        }
+
+        def Xform "E5" (
+            customData = {
+                string footprint_m = "1.30 x 0.85"
+                double height_m_assumed = 1.9
+                string kind = "대형 에어컨"
+            }
+            doc = "E5 자리: 바닥 1.30 x 0.85 m (로컬 x = 긴 변). | 대형 에어컨: 캐비닛 1.30 x 0.85 x 1.9 m (높이 가정)"
+        )
+        {
+            float xformOp:rotateZ = 77.20093
+            double3 xformOp:translate = (3.0283054671519003, 1.2968367741155722, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Cube "Cabinet" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+                double size = 1
+                float3 xformOp:scale = (1.3, 0.85, 1.9)
+                double3 xformOp:translate = (0, 0, 0.95)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Grille" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+                double size = 1
+                float3 xformOp:scale = (1.04, 0.86, 0.9)
+                double3 xformOp:translate = (0, 0, 1.1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "E6" (
+            customData = {
+                string footprint_m = "1.29 x 0.80"
+                double height_m_assumed = 1.9
+                string kind = "대형 에어컨"
+            }
+            doc = "E6 자리: 바닥 1.29 x 0.80 m (로컬 x = 긴 변). | 대형 에어컨: 캐비닛 1.29 x 0.80 x 1.9 m (높이 가정)"
+        )
+        {
+            float xformOp:rotateZ = 77.20147
+            double3 xformOp:translate = (1.3102379095976462, -6.387919134081482, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Cube "Cabinet" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.86, 0.87, 0.88)]
+                double size = 1
+                float3 xformOp:scale = (1.29, 0.8, 1.9)
+                double3 xformOp:translate = (0, 0, 0.95)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Grille" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+                double size = 1
+                float3 xformOp:scale = (1.032, 0.81, 0.9)
+                double3 xformOp:translate = (0, 0, 1.1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    def Scope "VirtualWalls"
+    {
+    }
+
+    def Scope "Lights"
+    {
+        def DomeLight "Dome"
+        {
+            float inputs:intensity = 600
+        }
+
+        def DistantLight "Sun"
+        {
+            float inputs:intensity = 1500
+            float3 xformOp:rotateXYZ = (-45, 0, 30)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+}
+
