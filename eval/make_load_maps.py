@@ -4,7 +4,7 @@
 지금 쓰는 수동 맵 그대로 둔다. 그래서 로봇이 평소 홈에서 출발하고 평소 노드로 다니며,
 바뀌는 것은 위치 추정에 쓰는 선분뿐이다.
 
-  python experiments/make_load_maps.py                  # 기본 입력/출력
+  python.bat eval/make_load_maps.py                  # 기본 입력/출력
 출력 (output/tr/load_test/)
   TR_Mvirt_load.map2      가상 주행 맵(Mvirt) 선분, 공분산은 수동 맵과 같은 값(5.625e-3)
   TR_Mvirt_load_cov.map2  가상 주행 맵 선분, 관측 기반 공분산

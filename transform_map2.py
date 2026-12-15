@@ -10,7 +10,7 @@
     Localization.Segments p1=x y  p2=x y
     Localization.Circles  pos=x y r      (반지름 r 은 유지)
     Navigation.Nodes      pose=x y θ     (θ 에 dθ 를 더함, rad. 원래 값이 음수면 -π~π, 아니면 0~2π)
-공분산(cov) 값은 그대로 둔다. x, y 분산이 서로 다르면 경고만 출력한다.
+공분산(cov) 값은 그대로 둔다.
 
 사용법 (상대 경로는 이 파일이 있는 map/ 폴더 기준)
     # 기준맵 + 실제 AMR 초기 pose -> output/tr/<AMR 모델>/amr_<n>.map2
@@ -38,8 +38,6 @@ import sys
 NUM = r'(-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)'
 TWO_PI = 2.0 * math.pi
 
-
-# --------------------------------------------------------------------------- 수학
 def make_transform(sim_pose, real_pose):
     """(x, y, θ[rad]) 두 개로 변환 함수와 (dx, dy, dθ)를 만든다."""
     xs, ys, ths = sim_pose
@@ -61,8 +59,6 @@ def make_transform(sim_pose, real_pose):
 
     return tf_xy, tf_pose, (tx, ty, dth)
 
-
-# --------------------------------------------------------------------------- map2 파싱
 def read_home_pose(text):
     """Navigation.Nodes 의 'Home node=N' 노드 pose (x, y, θ[rad]) 를 돌려준다. 없으면 None."""
     m = re.search(r'Home\s+node=(\d+)', text)
@@ -113,8 +109,7 @@ def transform_map2_text(text, sim_pose, real_pose):
     return ''.join(out), stats, T
 
 
-# --------------------------------------------------------------------------- 파일 단위
-def transform_map2(in_path, real_pose, sim_pose=None, out_path=None, verbose=True):
+def transform_map2(in_path, real_pose, sim_pose=None, out_path=None):
     """map2 파일을 변환해 저장하고 출력 경로를 돌려준다.
 
     real_pose : 실제 AMR 초기 pose (x[m], y[m], θ[rad])
@@ -135,22 +130,9 @@ def transform_map2(in_path, real_pose, sim_pose=None, out_path=None, verbose=Tru
     with open(out_path, 'w', encoding='utf8', newline='') as f:
         f.write(new)
 
-    if verbose:
-        print(f'변환: 회전 {math.degrees(dth):+.3f}°, 이동 ({tx:+.4f}, {ty:+.4f}) m')
-        print(f"  Points {st['points']}, Segments {st['segments']}, Circles {st['circles']}, Nodes {st['nodes']}")
-        if st['anisotropic_cov']:
-            print(f"  주의: x/y 분산이 다른 공분산 {st['anisotropic_cov']}개는 회전하지 않고 그대로 두었습니다.")
-        home = read_home_pose(new)
-        if home is not None:
-            ex = math.hypot(home[0] - real_pose[0], home[1] - real_pose[1])
-            eth = math.degrees((home[2] - real_pose[2] + math.pi) % TWO_PI - math.pi)
-            print(f'  검증: Home 노드 -> ({home[0]:.4f}, {home[1]:.4f}, {math.degrees(home[2]):.2f}°)'
-                  f'  위치 오차 {ex * 1000:.2f} mm, 각도 오차 {eth:.4f}°')
-        print(f'저장: {out_path}')
     return out_path
 
 
-# --------------------------------------------------------------------------- CLI
 def _ask_pose(prompt, default=None):
     while True:
         hint = '' if default is None else f' [Enter = {default[0]:.4f} {default[1]:.4f} {math.degrees(default[2]):.2f}]'
@@ -236,9 +218,7 @@ def main():
         real = (a.pose[0], a.pose[1], conv(a.pose[2]))
     elif poses.get(str(num)):
         rp = poses[str(num)]; real = (rp[0], rp[1], math.radians(rp[2]))
-        print(f'[{amr} #{num}] site.json 의 실제 초기 pose 사용: {rp}')
     else:
-        print(f'[{amr} #{num}] 가상 초기 pose: x {sim[0]:.4f}  y {sim[1]:.4f}  θ {math.degrees(sim[2]):.2f}°')
         real = _ask_pose(f'[{amr} #{num}] 실제 AMR 초기 pose')
         if os.path.exists(site_json):
             poses[str(num)] = [round(real[0], 4), round(real[1], 4), round(math.degrees(real[2]), 3)]
@@ -249,8 +229,8 @@ def main():
 
     out = _resolve(a.out) if a.out else os.path.join(out_dir, f'amr_{num}.map2')
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    print('입력: ' + src)
     transform_map2(src, real, sim, out)
+    print('저장: ' + out)
 
 
 if __name__ == '__main__':

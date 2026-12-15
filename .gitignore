@@ -1,4 +1,4 @@
-# 생성물 (dxf_to_usd.py / script node / scan_to_map2.py 가 다시 만듦)
+# 생성물 (virtual_driving.py / script node / map2_converter.py 가 다시 만듦)
 output/
 
 # Python
@@ -17,3 +17,6 @@ Thumbs.db
 
 # 보관 폴더 (예전 결과·실험 로그, 용량이 큼)
 archive/
+
+# 현장 수동 맵 (실제 현장 데이터, 검증 기준)
+/TR_output_*.map2

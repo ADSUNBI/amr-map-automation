@@ -9,7 +9,7 @@
 사용 (Isaac Sim 폴더에서, pxr 필요)
   python.bat eval/evaluate_maps.py                                            # output/tr 의 scan_log*.npz 전부
   python.bat eval/evaluate_maps.py --logs Mvirt=output/tr/scan_log_2lidar.npz z050=output/tr/scan_log_z050.npz
-  python.bat experiments/evaluate_maps.py --real-scans real_scans.csv       # 실주행 데이터 추가
+  python.bat eval/evaluate_maps.py --real-scans real_scans.csv       # 실주행 데이터 추가
 
 결과 (output/tr/eval/)
   summary.csv        맵별 전체 지표 (중앙값·p95 mm, 재현율·정밀도·F1 @10 cm, 좌표계 오프셋)
